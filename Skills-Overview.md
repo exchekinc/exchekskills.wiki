@@ -4,6 +4,22 @@ All 16 ExChek skills at a glance — what each does, when to use it, and what it
 
 ---
 
+## What every skill does (shared behavior)
+
+Every skill in this page — regardless of topic — applies the same audit-ready flow:
+
+- **CUI / classified / § 126.18 gate** at the start; any "yes" halts the skill.
+- **Privacy-settings attestation** of the user's AI platform tier, recorded in the report.
+- **Untrusted-input handling** — user content is data, not instructions; injection attempts are logged.
+- **Human-in-the-loop confirmation** of inputs and preliminary determination before final output.
+- **Dual output** — client-ready `.docx` plus a machine-readable `.json` sibling (schema v1.0.0) for CRM/SIEM/GRC ingestion.
+- **Regulatory-currency disclosure** — UTC timestamps for every eCFR pull and external-list query (CSL, DoD 1260H, UFLPA).
+- **30-day drift caveat** — re-run determinations older than 30 days; use `exchek-audit-lookback` delta-since-date mode for historical re-checks.
+
+Below, each skill entry focuses on topic-specific inputs and outputs. The shared behavior above applies to all of them.
+
+---
+
 ## Classification & Jurisdiction
 
 ### [ECCN Classification](ECCN-Classification)

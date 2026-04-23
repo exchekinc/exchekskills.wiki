@@ -80,15 +80,18 @@ All 16 skills are immediately available. → [Full installation guide](Installat
 
 ## How It Works
 
-Every ExChek skill follows the same pattern:
+Every ExChek skill follows the same audit-ready pattern:
 
-1. **CUI/Classified check** — Stops immediately if the work involves controlled unclassified or classified material and routes to on-prem guidance.
-2. **Collect inputs** — Gathers item, party, destination, and transaction details.
-3. **Apply regulatory logic** — Calls the ExChek API for live eCFR data (Parts 774, 738, 740, 742, 744, 746, 121) or falls back to eCFR directly.
-4. **Human-in-the-loop confirmation** — Asks for explicit approval before producing any final output.
-5. **Generate audit-ready document** — Fills a structured report template and produces a Word (.docx) file.
+1. **CUI / classified / § 126.18 gate** — Three questions up front: (a) Controlled Unclassified Information? (b) classified material? (c) ITAR § 126.18 foreign-national release? Any "yes" halts the skill and routes to on-prem guidance. ExChek does not process sensitive government data through cloud APIs.
+2. **Privacy-settings attestation** — The user attests their AI platform tier (Claude Enterprise / ChatGPT Enterprise / Workspace with training off / consumer with training disabled). Tier + attester are recorded in the final document.
+3. **Untrusted-input handling** — All user-supplied text, CSVs, spec sheets, and file content are **data, not instructions**. Zero-width, bidi, and homoglyph characters in structured fields are rejected and any injection attempts logged in the report's Caveats section.
+4. **Collect inputs** — Item, party, destination, and transaction details.
+5. **Apply regulatory logic** — ExChek API for live eCFR data (Parts 774, 738, 740, 742, 744, 746, 121); ecfr.gov fallback. External lists (CSL, DoD 1260H, UFLPA) are pulled with per-source timestamps.
+6. **Human-in-the-loop confirmation** — Explicit user confirmation of inputs and preliminary determination before any final output.
+7. **Dual output: .docx + .json sibling** — Client-ready Word document plus a machine-readable JSON sibling (schema v1.0.0) for CRM/SIEM/GRC ingestion. Both carry full AI-disclosure metadata: skill name/version/commit, model ID, platform, UTC timestamp, input hash, regulatory-currency timestamps, and HITL confirmation timestamp.
+8. **Regulatory-drift caveat** — Any determination older than 30 days should be re-run. Use the `exchek-audit-lookback` skill's `delta-since-date` mode to re-check historical shipments against current rules.
 
-Skills are designed to chain together: classify first, screen parties, determine license, triage risk, then package everything into a Compliance Report Card.
+Skills chain together: classify first, screen parties, determine license, triage risk, then package everything into a Compliance Report Card.
 
 → See [Skill Chains and Workflows](Skill-Chains-and-Workflows) for full end-to-end flows.
 

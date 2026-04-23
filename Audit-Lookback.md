@@ -39,11 +39,17 @@ If the user's export uses different column headers, the skill asks for mapping (
 
 ## Flow
 
-**Step 0 — CUI/Classified check**
-Asks whether the work involves CUI or classified material. If yes, routes to on-prem guidance. See [CUI and Classified Information](CUI-and-Classified-Information).
+**Step 0 — CUI / classified / § 126.18 gate**
+Three-question gate: CUI? classified? ITAR § 126.18 foreign-national release? Any "yes" routes to on-prem guidance. See [CUI and Classified Information](CUI-and-Classified-Information).
 
-**Step 1 — Report folder and format**
-In file-access environments, asks where to save the self-audit report and preferred format.
+**Step 0b — Privacy-settings attestation**
+User attests AI platform tier (Claude Enterprise / ChatGPT Enterprise / Workspace training-off / consumer training-disabled). Recorded in report.
+
+**Step 1 — Report folder, format, and mode**
+In file-access environments, asks where to save the self-audit report, preferred format, and the audit **mode**:
+
+- **Full audit** — re-screen all parties, re-check all ECCNs and licenses against today's rules.
+- **Delta-since-date mode** — pass a prior audit date; the skill only re-checks rules that have changed since then (Entity List additions, OFAC actions, AC/S IFRs, USML revisions, GL issuances). Faster for rolling quarterly/annual lookbacks.
 
 **Step 2 — Collect historical data**
 User provides CSV or CRM export. The skill parses and validates columns; summarizes: number of transactions, date range, unique parties.
@@ -61,8 +67,11 @@ For each transaction with ECCN + destination, adds findings:
 - Re-run license determination recommended (ECCN + destination)
 - Assigns severity (High / Medium / Low) per the lookback best-practices reference
 
-**Step 5 — Build self-audit report**
-Fills the Self-Audit Report template (6 sections) and produces a .docx.
+**Step 5 — Human-in-the-loop confirmation**
+User confirms scope, findings, and preliminary overall risk rating before the final report is produced.
+
+**Step 6 — Build self-audit report**
+Fills the Self-Audit Report template and produces **both** a `.docx` and a machine-readable `.json` sibling (schema v1.0.0) with the same findings and metadata for CRM/SIEM/GRC ingestion.
 
 ---
 

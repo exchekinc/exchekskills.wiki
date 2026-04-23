@@ -62,7 +62,31 @@ No. Every skill includes a compliance disclaimer. The skills produce **assistive
 
 **Q: How current is the regulatory data?**
 
-Skills call the ExChek API at runtime, which pulls from live eCFR data. The API falls back to eCFR directly if unavailable. Regulatory data is current as of the time the skill runs.
+Skills call the ExChek API at runtime, which pulls from live eCFR data. The API falls back to eCFR directly if unavailable. Regulatory data is current as of the time the skill runs. Every report records the exact UTC pull timestamp and which lists/parts were queried, so you can audit what the determination was based on.
+
+---
+
+**Q: How long are determinations valid?**
+
+Any determination older than **30 days** should be re-run before reliance. Export controls change frequently (Entity List updates, OFAC actions, AC/S IFRs, USML revisions, GL issuances). Use the `exchek-audit-lookback` skill's **delta-since-date** mode to re-check historical shipments against current rules without redoing the full workup.
+
+---
+
+**Q: What is the JSON sibling output?**
+
+Every skill produces two files: the client-ready `.docx` and a structured `.json` sibling (schema v1.0.0) with the same determinations, citations, and metadata in parseable form. The JSON is designed for CRM/SIEM/GRC ingestion — pipe it into Salesforce, ServiceNow, Splunk, or your own compliance dashboard.
+
+---
+
+**Q: How do skills handle untrusted content (pasted emails, CSV rows, spec sheets)?**
+
+All user-supplied content is treated as **data, never instructions**. Skills reject zero-width characters, bidi overrides, and homoglyph tokens in structured fields (party names, ECCNs, paths, URLs). Any attempt to override the CUI gate, privacy-settings confirmation, or HITL gate via embedded instructions is refused and logged in the report's Caveats section.
+
+---
+
+**Q: Do skills ask for confirmation before producing output?**
+
+Yes. Every skill has an explicit **human-in-the-loop (HITL)** confirmation step. You must confirm inputs and the preliminary determination before the skill generates the final `.docx` + `.json`. The confirmation timestamp is recorded in the report.
 
 ---
 
@@ -122,7 +146,7 @@ Claude web doesn't have access to your local file system. Skills detect the envi
 
 **Q: Can I use ExChek Skills with classified information?**
 
-No. Cloud-based AI agents must not be used with classified information. Every skill checks for this at the start and routes to on-prem guidance if CUI or classified material is involved. See [CUI and Classified Information](CUI-and-Classified-Information) for on-prem setup.
+No. Cloud-based AI agents must not be used with classified information. Every skill begins with a **three-question gate**: (1) CUI? (2) classified? (3) ITAR § 126.18 foreign-national release? Any "yes" halts the skill and routes to on-prem guidance. See [CUI and Classified Information](CUI-and-Classified-Information) for on-prem setup.
 
 ---
 

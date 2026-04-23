@@ -1,6 +1,12 @@
 # CUI and Classified Information
 
-Every ExChek skill begins with a **CUI/Classified check** and stops immediately if Controlled Unclassified Information (CUI) or classified material is involved. Cloud-based AI agents — including Claude web, ChatGPT, and Perplexity — must **never** be used to process CUI or classified export control information.
+Every ExChek skill begins with a **three-question gate** and halts immediately if any answer is "yes":
+
+1. Does the work involve **Controlled Unclassified Information (CUI)**?
+2. Does it involve **classified material**?
+3. Does it involve an **ITAR § 126.18 foreign-national release**?
+
+Cloud-based AI agents — including Claude web, ChatGPT, and Perplexity — must **never** be used to process CUI, classified, or ITAR § 126.18 export control information.
 
 ---
 
@@ -12,17 +18,25 @@ Violating CUI handling requirements carries real consequences — civil penaltie
 
 ---
 
-## The CUI/Classified selector
+## The three-question gate
 
-At the start of every skill, you'll see a prompt like:
+At the start of every skill, you'll be asked:
 
-> "Before we start: Does the item or any information you'll share involve **Controlled Unclassified Information (CUI)** or **classified information**? Please choose: **Yes**, **No**, or **Don't know**."
+> 1. Does this involve **Controlled Unclassified Information (CUI)**?
+> 2. Does this involve **classified material**?
+> 3. Does this involve an **ITAR § 126.18 foreign-national release** (controlled technology transfer to foreign-person employees)?
+>
+> Please answer **Yes**, **No**, or **Don't know** for each.
 
-| Selection | Skill behavior |
+| Any answer | Skill behavior |
 |-----------|---------------|
-| **Yes** | Skill stops immediately. Routes to on-prem guidance. Does not collect item info or call APIs with your data. |
-| **No** | Skill continues normally. |
-| **Don't know** | Skill gives a quick CUI brief, then asks: "Do you want to proceed in this environment (No) or use an on-prem setup (Yes)?" |
+| **Yes** to any | Skill stops immediately. Routes to on-prem guidance. Does not collect item info or call APIs with your data. |
+| **No** to all three | Skill continues to the privacy-settings attestation, then normal flow. |
+| **Don't know** | Skill gives a quick brief on that category, then re-asks with plain options. |
+
+## Privacy-settings attestation (after the gate)
+
+After a clean "No" on all three gate questions, the skill asks you to attest your AI platform tier — Claude Enterprise / ChatGPT Enterprise / Workspace with training off / consumer tier with training disabled. Your tier and attester identity are recorded in the final report metadata. This is a compliance signal, not just a nice-to-have: the audit-ready memo reflects what environment produced it.
 
 ---
 

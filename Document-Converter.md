@@ -36,13 +36,20 @@ You have a path to a markdown report: either your existing `.md` file, or a temp
 From the workspace root:
 
 ```bash
-node exchek-skill-docx/scripts/report-to-docx.mjs "<full-path-to-report.md>"
+node exchek-skill-docx/scripts/report-to-docx.mjs "<full-path-to-report.md>" ["<full-path-to-metadata.json>"]
 ```
 
-Security: the path must not contain shell metacharacters (`;`, `|`, `&`, `$`, backticks, or newlines). Always pass as a single quoted argument.
+Optional 2nd arg — a structured metadata JSON that conforms to the skill's `references/json-output-schema.md` (schema version `1.0.0`). Calling skills pass this to carry determinations, citations, the privacy-settings attestation, regulatory-currency timestamps, and the prompt-injection log. If omitted, a minimal stub JSON sibling is still emitted.
+
+Security: paths must not contain shell metacharacters (`;`, `|`, `&`, `$`, backticks, newlines, or `../` escape sequences) or zero-width / bidi / homoglyph characters. Always pass each path as a single quoted argument.
 
 **Step 3 — Output**
-The script writes a `.docx` file next to the `.md` (same directory, same base name).
+The script writes **two** files next to the `.md` (same directory, same base name):
+
+- `<basename>.docx` — client-ready Word document
+- `<basename>.json` — structured sibling (schema v1.0.0) for CRM/SIEM/GRC ingestion
+
+Both files carry the full AI-disclosure metadata: skill name/version/commit, model ID, platform, UTC timestamp, input hash, privacy-settings attestation, regulatory-currency timestamps, and HITL confirmation timestamp.
 
 ---
 
