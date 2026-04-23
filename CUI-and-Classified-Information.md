@@ -1,0 +1,92 @@
+# CUI and Classified Information
+
+Every ExChek skill begins with a **CUI/Classified check** and stops immediately if Controlled Unclassified Information (CUI) or classified material is involved. Cloud-based AI agents — including Claude web, ChatGPT, and Perplexity — must **never** be used to process CUI or classified export control information.
+
+---
+
+## Why this matters
+
+Export control classifications, ITAR-controlled technology data, and program-specific items may constitute CUI under the National Archives CUI Program (32 CFR Part 2002). Classified information is subject to additional handling requirements under E.O. 13526. Processing either through a commercial cloud API or cloud-hosted LLM is not authorized.
+
+Violating CUI handling requirements carries real consequences — civil penalties, loss of clearances, and potential criminal liability depending on the classification level and context.
+
+---
+
+## The CUI/Classified selector
+
+At the start of every skill, you'll see a prompt like:
+
+> "Before we start: Does the item or any information you'll share involve **Controlled Unclassified Information (CUI)** or **classified information**? Please choose: **Yes**, **No**, or **Don't know**."
+
+| Selection | Skill behavior |
+|-----------|---------------|
+| **Yes** | Skill stops immediately. Routes to on-prem guidance. Does not collect item info or call APIs with your data. |
+| **No** | Skill continues normally. |
+| **Don't know** | Skill gives a quick CUI brief, then asks: "Do you want to proceed in this environment (No) or use an on-prem setup (Yes)?" |
+
+---
+
+## What counts as CUI for export control purposes?
+
+Common CUI categories relevant to export compliance:
+
+- **ITAR-controlled technical data** (22 CFR Part 121) — schematics, specifications, source code for USML items
+- **Export-controlled technical data** with CUI markings (e.g., "CONTROLLED // EAR CONTROLLED")
+- **Program-specific CUI** — items under a government contract with explicit CUI designation
+- **Law enforcement sensitive (LES)** — enforcement case details
+
+If you are unsure whether your information is CUI, treat it as CUI and use the on-prem path.
+
+---
+
+## On-prem setup
+
+For CUI and classified work, ExChek skills must run **on-premises with a local LLM** — no cloud APIs, no cloud LLMs.
+
+### Steps
+
+1. **Download the skills as a ZIP**
+   Go to [github.com/exchekinc/exchekskills](https://github.com/exchekinc/exchekskills), click **Code → Download ZIP**.
+
+2. **Transfer to on-prem environment**
+   Transfer the ZIP to your approved on-prem environment via your organization's approved process (classified courier, approved media, etc.).
+
+3. **Install into your on-prem agent**
+   Unzip and install the skill folder(s) into your on-prem agent's skills directory — same process as manual install, but inside the air-gapped or on-prem environment.
+
+4. **Obtain regulatory data on-prem**
+   The ExChek API and eCFR API are internet-based and cannot be called from an air-gapped environment. You have two options:
+   - **Run the ExChek refresh script** (available in the private repo) to pre-fetch and store Part data before going into the on-prem environment
+   - **Download directly from eCFR** ([ecfr.gov](https://www.ecfr.gov)) and extract the relevant Parts (774, 738, 740, 742, 744, 746, 121)
+
+5. **Run on a local LLM**
+   Use an on-prem model (Ollama, LM Studio, or equivalent) with the on-prem agent. No requests should leave the environment.
+
+---
+
+## Approved cloud use (non-CUI, non-classified)
+
+For **unclassified, non-CUI** export control work, cloud-hosted agents are appropriate:
+
+- ECCN classification of commercial items with public specifications
+- Screening of commercial parties
+- License determination for commercial transactions
+- Country risk reviews
+- Export documentation for commercial shipments
+
+The key question: **would you be comfortable including this information in an unclassified email?** If yes, cloud use is likely fine. If no — or if the information carries a CUI marking — use on-prem.
+
+---
+
+## Additional resources
+
+- [ExChek CUI/Classified docs](https://docs.exchek.us/docs/cui-classified) — Full guidance on on-prem setup
+- 32 CFR Part 2002 — CUI Program regulations
+- NARA CUI Registry — https://www.archives.gov/cui
+- E.O. 13526 — Classified National Security Information
+
+---
+
+## Questions?
+
+Contact ExChek support at matt@exchek.us if you have questions about whether a specific use case requires on-prem handling.
