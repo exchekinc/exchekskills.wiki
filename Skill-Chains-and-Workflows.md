@@ -4,6 +4,19 @@ ExChek skills are designed to chain together. Each skill produces structured out
 
 ---
 
+## Recommended: route everything through the Orchestrator (`/exchek`)
+
+The simplest, safest way to run any multi-skill workflow below is through the **[Orchestrator](Orchestrator)** hub — invoke it with **`/exchek`**. It is one of ExChek's four **engine skills** (alongside [Setup](Setup), [Onboarding](Onboarding), and [Analytics](Analytics)) and acts as your compliance co-pilot:
+
+- **Routes commands** to the right sub-skill (`/exchek classify …`, `/exchek screen …`, `/exchek license …`, `/exchek report`, etc.).
+- **Tracks each transaction** end-to-end — classification → screening → license → documentation — in `.exchek/state/transactions.jsonl`, and flags **incomplete** workflows so nothing is half-finished.
+- **Flags stale screenings** for re-screening (default 90-day cadence) and recalls **prior determinations** so you don't redo work.
+- **Surfaces the single next action** and an Audit Readiness posture every time you run `/exchek`.
+
+You can still run any skill directly — the chains below work the same way — but starting from `/exchek` means the workflow is tracked and the next step is suggested for you. After a sub-skill finishes, the hub points you to the logical next step (e.g. after `classify` → "screen the end user next").
+
+---
+
 ## Full transaction review (most common)
 
 The complete compliance workflow for a single export transaction:

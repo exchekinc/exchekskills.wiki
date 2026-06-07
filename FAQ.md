@@ -8,13 +8,19 @@ Common questions about ExChek Skills.
 
 **Q: Are ExChek Skills free?**
 
-Yes. All 16 skills are free to use with no API key required (except CSL Search, which uses a free Trade.gov key). At the end of each skill run, there's an optional donation prompt — you can skip it with "Just trying."
+Yes. All 20 skills are free to use with no API key required (except CSL Search, which uses a free Trade.gov key). At the end of each skill run, there's an optional donation prompt — you can skip it with "Just trying."
+
+---
+
+**Q: How many skills are there?**
+
+**20** — 16 core compliance skills (classification, screening, licensing, jurisdiction, encryption, country risk, recordkeeping, and more) plus 4 engine skills: [Orchestrator](Orchestrator) (the `/exchek` hub), [Setup](Setup), [Onboarding](Onboarding), and [Analytics](Analytics). See the [Skills Overview](Skills-Overview).
 
 ---
 
 **Q: Do I need an Anthropic subscription to use these?**
 
-ExChek Skills work with Claude Code (free tier included), Claude Desktop, Claude CoWork, and Claude web. They also work on Cursor, ChatGPT Agents, Perplexity Compute, and any agent platform supporting the [Agent Skills](https://agentskills.io) standard.
+ExChek Skills work with Claude Cowork, Claude Code (free tier included), Claude Desktop, and Claude web. They also work on Cursor, ChatGPT Agents, Perplexity Compute, and any agent platform supporting the [Agent Skills](https://agentskills.io) standard — with or without file access.
 
 ---
 
@@ -28,8 +34,8 @@ Any agent that supports the Agent Skills open standard can use ExChek Skills. Cl
 
 See the [Installation](Installation) page. The quickest way:
 ```
-/plugin marketplace add github:exchekinc/exchekskills
-/plugin install exchekskills
+/plugin marketplace add exchekinc/exchekskills
+/plugin install exchekskills@exchek
 ```
 
 ---
@@ -39,6 +45,12 @@ See the [Installation](Installation) page. The quickest way:
 Plugin users: `/plugin update exchekskills`
 
 Manual install users: `cd /path/to/exchekskills && git pull && cp -r skills/* ~/.claude/skills/`
+
+---
+
+**Q: Can I run ExChek for my clients?**
+
+Yes. The free tier permits business use — including running the skills on behalf of your clients (service-provider use) — with attribution ("Powered by ExChek"). White-labeling and building a competing product are not permitted. See the [LICENSE](https://github.com/exchekinc/exchekskills/blob/main/LICENSE.md) and [Terms](https://docs.exchek.us/docs/legal/terms).
 
 ---
 
@@ -62,7 +74,24 @@ No. Every skill includes a compliance disclaimer. The skills produce **assistive
 
 **Q: How current is the regulatory data?**
 
-Skills call the ExChek API at runtime, which pulls from live eCFR data. The API falls back to eCFR directly if unavailable. Regulatory data is current as of the time the skill runs. Every report records the exact UTC pull timestamp and which lists/parts were queried, so you can audit what the determination was based on.
+Skills pull live eCFR data at runtime through a **data-source gate** — either the local `exchek` MCP (www.ecfr.gov primary, api.exchek.us fallback) or the hosted `exchek-api` MCP. Regulatory data is current as of the time the skill runs. Every report records the exact UTC pull timestamp and which lists/parts were queried, so you can audit what the determination was based on.
+
+---
+
+**Q: Where does the plugin get its CFR text — and what leaves my machine?**
+
+The plugin ships **two MCP servers** and the `regulatory_source` setting (`ask` default / `local` / `api`) chooses between them:
+
+- **Local `exchek` (stdio)** pulls CFR text direct from www.ecfr.gov (api.exchek.us fallback) and caches it locally. It also runs the local-only work: CSL screening, input sanitization, the CUI gate, the HMAC-chained audit log, and the `.docx` converter.
+- **Hosted `exchek-api` (HTTP, https://api.exchek.us/mcp)** does eCFR lookups and skill retrieval, no auth and no PII.
+
+Only **CFR part numbers and search terms** ever transit the hosted API — never item descriptions, party names, or results. Screening, sanitization, audit logging, and report generation always run locally regardless of the setting.
+
+---
+
+**Q: Does everything work in Claude Cowork?**
+
+Mostly. In Cowork (browser), the local `exchek` stdio MCP can't spawn, so choose the hosted data source (`regulatory_source: api`) — classification, license, jurisdiction, country risk, and the engine skills all work. Plugin hooks degrade gracefully. The **local-only** capabilities — CSL screening, the audit log, and Word `.docx` generation — require Claude Code or a desktop runtime.
 
 ---
 

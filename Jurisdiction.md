@@ -71,12 +71,14 @@ Sections:
 1. Document header
 2. Questionnaire summary
 3. Recommended jurisdiction
-4. Rationale (citing 15 CFR 734.3, 22 CFR 120.4, 121(b), 121(d) as applicable)
+4. Rationale (citing 15 CFR 734.3, 22 CFR 120.4, 121(b), 121(d), and Supplement No. 3 to 15 CFR Part 730 as applicable)
 5. Next steps
-6. AI tool disclosure
+6. AI Tool Usage & Regulatory Currency Disclosure
 7. Retention and disclaimer
 
 **File name:** `ExChek-Jurisdiction-YYYY-MM-DD-ShortName.docx`
+
+Every .docx is accompanied by a machine-readable **JSON sibling** for downstream CRM/SIEM/GRC ingestion.
 
 ---
 
@@ -112,4 +114,6 @@ If the questionnaire result is **Uncertain**, do not export until jurisdiction i
 
 - **Jurisdiction only.** This skill does not determine ECCN or USML category. It answers "which agency?" only.
 - **Uncertain results.** When facts are ambiguous, the skill errs toward recommending a CJ request rather than guessing.
+- **Human-in-the-loop.** The skill captures explicit user approval of the recommended jurisdiction and a final confirmation of inputs before generating the memo.
+- **Regulatory drift.** Determinations carry a 30-day regulatory-drift caveat — re-run before reliance if older than 30 days.
 - **Retention.** Jurisdiction memos should be retained per 15 CFR § 762.6 as applicable to your program.

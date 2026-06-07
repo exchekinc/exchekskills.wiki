@@ -92,9 +92,11 @@ Sections:
 2. Scenario summary
 3. Analysis (foreign national status, nature of release, fundamental research/carve-out, license/exception)
 4. Conclusion
-5. AI tool disclosure
+5. AI Tool Usage & Regulatory-Currency disclosure (privacy-settings attestation, eCFR pull timestamps, model/platform/skill version/input hash)
 
 **File name:** `ExChek-DeemedExport-YYYY-MM-DD-ShortName.docx`
+
+A machine-readable `.json` sibling is written alongside the `.docx` so downstream systems (CRM, SIEM, GRC) can ingest the determination, citations, and metadata.
 
 ---
 
@@ -122,5 +124,6 @@ Sections:
 ## Notes
 
 - **Counsel recommended for high-stakes cases.** When the technology is controlled, the nationality is from a restricted country, or facts are ambiguous, the skill recommends legal or compliance review.
-- **ITAR deemed exports.** The skill covers EAR deemed exports (15 CFR 734.2(b)). ITAR has a separate deemed export concept (22 CFR 120.17); use this skill as a starting point and verify ITAR applicability with counsel.
+- **ITAR is a different regime — don't conflate.** This skill covers only EAR deemed exports (15 CFR 734.2(b)). If the technical data is ITAR-controlled, the EAR deemed-export analysis does not apply; the release of ITAR technical data to a foreign person is governed by the ITAR, whose closest analog is **22 CFR § 126.18** (intra-company transfers to bona fide regular employees who are dual or third-country nationals). Part 126 was amended on 2025-12-30 (the AUKUS final rule adding the § 126.7 exemption), but § 126.18's core scope is unchanged. For ITAR data, route to the CUI / § 126.18 gate and DDTC rather than producing an EAR determination.
+- **30-day currency caveat.** U.S. export controls change frequently; a deemed-export memo older than 30 days should be re-run before reliance.
 - **Retention.** Deemed export review memos should be retained per your program and 15 CFR § 762.6 as applicable.

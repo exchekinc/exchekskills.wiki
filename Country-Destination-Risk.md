@@ -65,13 +65,13 @@ In file-access environments, asks where to save the one-pager and preferred form
 Country name or ISO code; optional deal/territory ID and intended use.
 
 **Step 3 — Embargo/sanctions**
-Calls `GET https://api.exchek.us/api/ecfr/746` or `GET https://api.exchek.us/api/ecfr/746/search?q=COUNTRY_NAME` for current Part 746 text. Summarizes EAR embargo and OFAC status.
+Pulls current **Part 746** (Embargoes) text via the data-source gate — `get_ecfr_part` / `search_ecfr_part` (part 746) on whichever MCP you selected. Summarizes EAR embargo and OFAC status.
 
 **Step 4 — Entity List/MEU density**
-Characterizes density using reference data. Low / Medium / High.
+Characterizes density using reference data. Low / Medium / High. Does not run screening.
 
 **Step 5 — Typical license expectations**
-Calls `GET https://api.exchek.us/api/ecfr/738` to determine Country Chart column status.
+Pulls **Part 738** (Commerce Country Chart) via the data-source gate — `get_ecfr_part` (part 738) — to determine Country Chart column status.
 
 **Step 6 — Red flags**
 Applies standard red-flag checklist for embargo/sanctions, list density, diversion, and end-use concerns.
@@ -125,10 +125,10 @@ Countries with comprehensive EAR or OFAC restrictions include Cuba, Iran, North 
 - 31 CFR Parts 500–599 — OFAC regulations
 - 15 CFR Part 744 — End-user and end-use controls (Entity List)
 
-API data:
-- `GET https://api.exchek.us/api/ecfr/738`
-- `GET https://api.exchek.us/api/ecfr/746`
-- `GET https://api.exchek.us/api/ecfr/746/search?q=COUNTRY_NAME`
+Regulatory text is pulled through the **data-source gate** (local `exchek` MCP from ecfr.gov, or the hosted `exchek-api` MCP), not raw HTTP:
+- Part 738 (Commerce Country Chart) — `get_ecfr_part` (part 738)
+- Part 746 (Embargoes) — `get_ecfr_part` (part 746)
+- Country-specific embargo provisions — `search_ecfr_part` (part 746, query)
 
 ---
 

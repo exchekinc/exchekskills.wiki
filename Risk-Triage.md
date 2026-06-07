@@ -119,5 +119,6 @@ Sections:
 ## Notes
 
 - **Downstream skill.** Risk Triage is designed to run after classification and screening — it synthesizes those results into an actionable disposition.
+- **Precedent-aware scoring.** When a fact pattern matches a recent enforcement theme (e.g., subsidiary/transshipment diversion, gatekeeper role, FDP exposure), the rationale may cite the matching case in a single sentence. Precedent themes are assistive context only and do not override the scoring logic.
 - **Escalation notes are handoff-ready.** When escalation is recommended, the note includes all inputs, risk rationale, and recommended next steps for the legal or compliance team.
 - **Retention.** Triage and escalation records should be retained per your program and 15 CFR § 762.6 as applicable.

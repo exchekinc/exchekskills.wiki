@@ -43,12 +43,7 @@ In file-access environments, asks where to save memos and preferred format (.doc
 Gathers ECCN, destination, end user, end use, and optional value/quantity.
 
 **Step 3 — Get regulatory data**
-Calls the ExChek API:
-- `GET https://api.exchek.us/api/ecfr/774` — Part 774 (reasons for control)
-- `GET https://api.exchek.us/api/ecfr/738` — Part 738 (Commerce Country Chart)
-- `GET https://api.exchek.us/api/ecfr/740` — Part 740 (License Exceptions)
-
-Falls back to eCFR title-15 if the API is unavailable.
+Runs the **data-source gate** (`regulatory_source`), then pulls Part 774 (reasons for control), Part 738 (Commerce Country Chart), and Part 740 (License Exceptions) via the chosen source — the hosted **ExChek API MCP** (`get_ecfr_part`) or the **local MCP** (`ecfr_get_part`, ecfr.gov primary). Only CFR part numbers and search terms transit the hosted API. The local server falls back to the `api.exchek.us` mirror automatically if ecfr.gov is unreachable. See [API Reference](API-Reference).
 
 **Step 4 — Determine license requirement**
 Applies Country Chart for the destination country; lists reasons for control for the ECCN; evaluates license exceptions under § 740.2 and each exception's specific conditions. Concludes with one of:
@@ -56,10 +51,13 @@ Applies Country Chart for the destination country; lists reasons for control for
 - **License Exception** (with citation — e.g., LVS § 740.3, GBS § 740.4, ENC § 740.17)
 - **License Required** (formal BIS license)
 
-**Step 5 — Build the memo**
-Fills the license determination memo template (11 sections) and produces a .docx.
+**Step 5 — Human-in-the-loop confirmation**
+Before generating the memo, presents a summary of inputs and the preliminary determination and asks the user to confirm (yes / revise / cancel). The confirmation timestamp is recorded in the memo's AI disclosure section.
 
-**Step 6 — Suggest donation**
+**Step 6 — Build the memo**
+Fills the license determination memo template (11 sections) and produces a .docx with a JSON sibling.
+
+**Step 7 — Suggest donation**
 ExChek is free. Offers: donate now / donate later / just trying.
 
 ---
@@ -75,7 +73,7 @@ The memo has 11 sections:
 6. Authorization path determination (NLR / License Exception / Formal license)
 7. SNAP-R application support package (if formal license needed)
 8. Destination Control Statement
-9. AI tool disclosure
+9. AI Tool Usage & Regulatory Currency Disclosure
 10. Recordkeeping checklist
 11. Certification and final authorization
 
@@ -88,7 +86,7 @@ The memo has 11 sections:
 | Exception | Citation | When it applies |
 |-----------|----------|-----------------|
 | LVS | § 740.3 | Low value shipments below value thresholds |
-| GBS | § 740.4 | EAR99 items to Country Group B countries |
+| GBS | § 740.4 | Certain NS-controlled items to Country Group B countries |
 | TMP | § 740.9 | Temporary exports and reexports |
 | RPL | § 740.10 | Servicing and replacement parts |
 | CIV | § 740.5 | Civil end uses in certain countries |
@@ -127,4 +125,5 @@ The memo has 11 sections:
 
 - **EAR only.** This skill covers the Export Administration Regulations. ITAR license determinations require separate DDTC analysis.
 - **Formal license applications.** If a formal BIS license is required, the memo includes a SNAP-R application support package section.
+- **Regulatory drift.** Determinations carry a 30-day regulatory-drift caveat — re-run before reliance if older than 30 days.
 - **Retention.** License determination memos should be retained per 15 CFR Part 762.

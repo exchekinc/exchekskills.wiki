@@ -1,12 +1,12 @@
 # Skills Overview
 
-All 16 ExChek skills at a glance — what each does, when to use it, and what it produces.
+All 20 ExChek skills at a glance — what each does, when to use it, and what it produces. The plugin ships **16 core compliance skills** (below) plus **4 engine skills** that route work, set you up, onboard you, and track your posture.
 
 ---
 
-## What every skill does (shared behavior)
+## What every core skill does (shared behavior)
 
-Every skill in this page — regardless of topic — applies the same audit-ready flow:
+Every core compliance skill on this page — regardless of topic — applies the same audit-ready flow:
 
 - **CUI / classified / § 126.18 gate** at the start; any "yes" halts the skill.
 - **Privacy-settings attestation** of the user's AI platform tier, recorded in the report.
@@ -16,7 +16,57 @@ Every skill in this page — regardless of topic — applies the same audit-read
 - **Regulatory-currency disclosure** — UTC timestamps for every eCFR pull and external-list query (CSL, DoD 1260H, UFLPA).
 - **30-day drift caveat** — re-run determinations older than 30 days; use `exchek-audit-lookback` delta-since-date mode for historical re-checks.
 
-Below, each skill entry focuses on topic-specific inputs and outputs. The shared behavior above applies to all of them.
+Below, each skill entry focuses on topic-specific inputs and outputs. The shared behavior above applies to all of the core skills.
+
+The **engine skills** that follow are orchestration and program tooling — they route to, set up, and report on the core skills rather than producing a single compliance determination.
+
+---
+
+## Engine skills
+
+The four engine skills are the plugin's connective tissue: a hub that routes and tracks work, a first-run wizard, a hands-on onboarding, and a posture dashboard. They operate on **local data only** and do not transmit your compliance content.
+
+### [Orchestrator](Orchestrator)
+**Skill:** `exchek-orchestrator` | **Folder:** `exchek-orchestrator` | **Command:** `/exchek`
+
+The ExChek Engine hub. Routes commands to the right skill, tracks every transaction from classification through documentation, watches for incomplete workflows, alerts on re-screening deadlines (flagging stale screenings), remembers past determinations, and surfaces exactly what to do next.
+
+**When to use:** "/exchek", "What should I do next?", "Where did this transaction leave off?", "Show me everything in flight"
+
+**Output:** Routed action plus a running transaction tracker (in-session)
+
+---
+
+### [Setup](Setup)
+**Skill:** `exchek-setup` | **Folder:** `exchek-setup`
+
+First-run setup wizard for the ExChek Engine. Confirms the company profile and report defaults, sets the regulatory data source, tests connectivity, sets telemetry preferences, runs a live compliance demo, and arms the engine.
+
+**When to use:** "Set up ExChek", "Run first-run setup", automatically on first use.
+
+**Output:** Verified setup state (`.exchek/state/setup-complete.json`)
+
+---
+
+### [Onboarding](Onboarding)
+**Skill:** `exchek-onboarding` | **Folder:** `exchek-onboarding`
+
+Hands-on onboarding. In a guided first 60 minutes it produces real compliance artifacts — a classification record, a denied-party screening, a license determination, and a branded export document — and tracks progress across sessions.
+
+**When to use:** "Onboard me to ExChek", "Walk me through my first hour", "Get me started with real outputs"
+
+**Output:** Real first-run artifacts plus saved progress (`.exchek/state/onboarding-progress.json`)
+
+---
+
+### [Analytics](Analytics)
+**Skill:** `exchek-analytics` | **Folder:** `exchek-analytics`
+
+Compliance Intelligence dashboard. Computes an **Audit Readiness Score (0–100)**, tracks compliance posture over time, shows transaction pipeline completeness and gaps, surfaces risk concentration by destination and ECCN category, and reports skill usage with CSV export. Reads **local data only** — never code, paths, prompts, PII, or compliance results.
+
+**When to use:** "Show my Audit Readiness Score", "How is my compliance posture trending?", "Where are my gaps?", "Export my analytics to CSV"
+
+**Output:** Compliance Intelligence dashboard; optional auditor-ready export and CSV
 
 ---
 

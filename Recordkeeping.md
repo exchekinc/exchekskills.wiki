@@ -94,20 +94,22 @@ Produces a .docx.
 Sections:
 1. Document header
 2. Regulatory summary (15 CFR Part 762, 22 CFR Part 122 as applicable)
-3. Retention schedule (table: record type, retention period, form, citation)
+3. Retention schedule (table — rendered with visible borders — listing record type, retention period, form, citation)
 4. Checklist (optional — periodic self-check against the schedule)
-5. AI tool disclosure
+5. AI Tool Usage & Regulatory-Currency disclosure (privacy-settings attestation, eCFR pull timestamps, model/platform/skill version/input hash)
 6. Compliance disclaimer
 
 **File name:** `ExChek-Recordkeeping-YYYY-MM-DD-ShortName.docx`
+
+A machine-readable `.json` sibling is written alongside each `.docx` so downstream systems (CRM, SIEM, GRC) can ingest the schedule, citations, and metadata.
 
 ---
 
 ## Regulatory references
 
 - 15 CFR § 762.2 — Records to be retained
-- 15 CFR § 762.4 — Reproduction and maintenance
-- 15 CFR § 762.6 — Period of retention
+- 15 CFR § 762.4 — Form of records (original or reproducible, organized, immediately retrievable)
+- 15 CFR § 762.6 — Period of retention (five years)
 - 22 CFR Part 122 — ITAR recordkeeping
 - 22 CFR Part 123 — ITAR licenses and documentation
 - 15 CFR Part 764 — Enforcement and protective measures (voluntary self-disclosure)
@@ -128,4 +130,5 @@ Sections:
 
 - **EAR + ITAR.** If your company has ITAR items, the skill adds ITAR retention requirements alongside EAR. Select "EAR + ITAR" when prompted.
 - **Storage format.** EAR and ITAR both accept reproducible copies (digital records are acceptable). The schedule notes format requirements per the regulations.
+- **30-day currency caveat.** U.S. export controls change frequently; a schedule older than 30 days should be re-run before reliance.
 - **Legal review recommended.** While the schedule is based on the regulations, legal or compliance counsel should review before formal adoption as policy.

@@ -87,8 +87,11 @@ Applies Category 5 Part 2 criteria to conclude:
 **Step 4 — Notification and reporting**
 Determines: BIS/NSA notification required? Annual self-classification report required? Prepares what to include — no filing.
 
-**Step 5 — Build and save memo**
-Fills the Encryption Classification and Notification Memo template (7 sections) and produces a .docx.
+**Step 5 — Human-in-the-loop confirmation**
+Presents a summary of inputs and the preliminary determination and asks the user to confirm (yes / revise / cancel) before the memo is generated. The confirmation timestamp is recorded in the memo's AI disclosure section.
+
+**Step 6 — Build and save memo**
+Fills the Encryption Classification and Notification Memo template (7 sections) and produces a .docx with a JSON sibling.
 
 ---
 
@@ -101,7 +104,7 @@ Sections:
 4. License Exception ENC / TSR (eligibility and sub-paragraph)
 5. Notification and reporting obligations (prep only)
 6. Next steps
-7. AI tool disclosure
+7. AI Tool Usage & Regulatory Currency Disclosure
 
 **File name:** `ExChek-Encryption-YYYY-MM-DD-ShortName.docx`
 
@@ -116,7 +119,7 @@ Sections:
 - Note 3 to Category 5 Part 2 — Mass market criteria
 - BIS Encryption page — https://www.bis.doc.gov/encryption
 
-API data: `GET https://api.exchek.us/api/ecfr/742` and `GET https://api.exchek.us/api/ecfr/742/search?q=encryption`
+Regulatory data: pulled through the **data-source gate** (`regulatory_source`) — Part 742 (incl. § 742.15) via the hosted **ExChek API MCP** (`get_ecfr_part`) or the **local MCP** (`ecfr_get_part`, ecfr.gov primary), with full-text search for encryption-specific provisions on either source. See [API Reference](API-Reference).
 
 ---
 
@@ -134,4 +137,5 @@ API data: `GET https://api.exchek.us/api/ecfr/742` and `GET https://api.exchek.u
 
 - **Prep only.** The skill prepares notification and report data but does not submit to BIS or NSA.
 - **Not a formal CCATS.** For formal BIS commodity classification (CCATS), contact BIS directly.
+- **Regulatory drift.** Determinations carry a 30-day regulatory-drift caveat — re-run before reliance if older than 30 days.
 - **Recommend counsel** for high-stakes or ambiguous cases — encryption export controls carry significant penalties.

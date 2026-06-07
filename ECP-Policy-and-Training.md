@@ -100,11 +100,13 @@ Role-specific training outline including:
 
 **File name:** `ExChek-TrainingOutline-YYYY-MM-DD-RoleOrTopic.docx`
 
+Each document closes with an AI Tool Usage & Regulatory-Currency disclosure (privacy-settings attestation, eCFR pull timestamps, model/platform/skill version/input hash) and is written with a machine-readable `.json` sibling alongside the `.docx` for CRM/SIEM/GRC ingestion.
+
 ---
 
 ## CRM/ERP/Agent mapping
 
-When you provide your current systems (HubSpot, Salesforce, NetSuite, etc.), the skill maps export compliance controls into those workflows:
+When you provide your current systems (HubSpot, Salesforce, NetSuite, etc.), the skill maps export compliance controls into those workflows (mapping table rendered with visible borders):
 
 | Compliance step | CRM/ERP touchpoint |
 |----------------|-------------------|
@@ -138,3 +140,5 @@ When you provide your current systems (HubSpot, Salesforce, NetSuite, etc.), the
 
 - **Legal review recommended.** The skill generates assistive ECP and SOP content. Legal or compliance counsel should review before formal adoption.
 - **Does not classify or screen.** The ECP references classification and screening workflows but delegates actual classification and screening to the relevant ExChek skills.
+- **Enforcement precedents.** Where a drafted ECP element, SOP control, or training topic clearly matches an enforcement theme (e.g. subsidiary/transshipment diversion, VSD scoping, repeat-violation aggravator, gatekeeper role), the skill may cite one precedent in a single sentence as assistive context — not a legal conclusion.
+- **30-day currency caveat.** U.S. export controls change frequently; program content older than 30 days should be re-run before reliance.

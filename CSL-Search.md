@@ -4,6 +4,8 @@
 
 Search the **Consolidated Screening List (CSL)** provided by the International Trade Administration via the Trade.gov API. The CSL consolidates 11 export screening lists from the Departments of Commerce, State, and Treasury. Supports all search parameters including fuzzy name matching. Requires a **free API key** from developer.trade.gov.
 
+> **Where it runs:** CSL screening executes through the **local `exchek` MCP server** (the `csl_search` / `csl_sources` tools), which calls `data.trade.gov` directly. It is **local-only** — like audit logging and .docx generation, it cannot run in browser-based Claude Cowork (the stdio MCP can't spawn in-browser). Use **Claude Code or Claude desktop** for screening. No party names or search terms ever transit the hosted ExChek API.
+
 ---
 
 ## When to use
@@ -77,10 +79,10 @@ Confirms you have a Trade.gov API key. If not, directs you to developer.trade.go
 Gathers the name (required) and any optional parameters above.
 
 **Step 4 — Build the request**
-Constructs a GET request to `https://data.trade.gov/consolidated_screening_list/v1/search` with your key and parameters.
+Builds the query (name plus any optional parameters) for the `csl_search` MCP tool, which targets `https://data.trade.gov/consolidated_screening_list/v1/search` with your key.
 
 **Step 5 — Call the API and parse results**
-Executes the search and parses the JSON response. For fuzzy searches, notes the match score and explains confidence.
+Runs `csl_search` and parses the JSON response. For fuzzy searches, notes the match score and explains confidence.
 
 **Step 6 — Summarize results**
 Presents results in chat: which list(s) each hit comes from, key fields (name, addresses, countries), and score when relevant.
@@ -124,7 +126,7 @@ The CSL consolidates:
 - CAPTA List (CAP) — Treasury
 - Chinese Military-Industrial Complex (CMIC) — Treasury/OFAC
 
-The skill can call `GET https://data.trade.gov/consolidated_screening_list/v1/sources` to retrieve the current list of available sources.
+The skill can run the `csl_sources` MCP tool (which queries `https://data.trade.gov/consolidated_screening_list/v1/sources`) to retrieve the current list of available sources and their abbreviations.
 
 ---
 

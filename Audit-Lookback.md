@@ -49,7 +49,7 @@ User attests AI platform tier (Claude Enterprise / ChatGPT Enterprise / Workspac
 In file-access environments, asks where to save the self-audit report, preferred format, and the audit **mode**:
 
 - **Full audit** — re-screen all parties, re-check all ECCNs and licenses against today's rules.
-- **Delta-since-date mode** — pass a prior audit date; the skill only re-checks rules that have changed since then (Entity List additions, OFAC actions, AC/S IFRs, USML revisions, GL issuances). Faster for rolling quarterly/annual lookbacks.
+- **Delta-since-date mode** — pass a prior audit date (`as_of_date`, ISO 8601 `YYYY-MM-DD`; validated as in the past and flagged if older than ~5 years); the skill compares the baseline to today and surfaces only what changed since then — parties added to lists, ECCN/USML revisions (e.g. the Sept 15, 2025 USML Targeted Revisions Final Rule, AC/S IFRs), new license requirements or narrowed exception scope, expired/amended General Licenses, FDP Rule expansion, and new Federal Register final rules. Each delta finding records the prior rule state, the current state (citation + FR date), and the change's effective date. Faster for rolling quarterly/annual lookbacks.
 
 **Step 2 — Collect historical data**
 User provides CSV or CRM export. The skill parses and validates columns; summarizes: number of transactions, date range, unique parties.
@@ -125,5 +125,8 @@ Sections:
 
 - **Self-audit ≠ government audit.** This is an internal self-review tool. Results and remediation are recommendations; the user and their Export Compliance Officer make final decisions.
 - **Re-screening must be user-driven.** The skill asks you to re-screen extracted parties using CSL Search or another tool and provide the results — it does not automatically screen.
+- **Enforcement-precedent context.** Where a finding clearly matches an enforcement theme — VSD scoping error, repeat-violation aggravator, subsidiary/transshipment diversion, or FDP Rule exposure — the report may cite one precedent in a single sentence as assistive context, never as a legal conclusion.
+- **30-day currency caveat.** Every report records the timestamps at which eCFR and list data were pulled; determinations older than **30 days** should be re-run before reliance. The skill also emits a `.json` sibling (schema v1.0.0) alongside the `.docx` for CRM/SIEM/GRC ingestion.
 - **BIS voluntary self-disclosure.** If the lookback uncovers potential violations, the user should consult legal counsel and consider BIS voluntary self-disclosure (15 CFR Part 764, Supplement No. 1).
+- **Donation.** ExChek is free; an optional donation is offered at the end.
 - **Retention.** Self-audit reports should be retained per your program and 15 CFR § 762.6 as applicable.

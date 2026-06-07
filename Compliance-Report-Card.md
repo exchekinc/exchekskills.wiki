@@ -62,16 +62,22 @@ In file-access environments, asks where to save and preferred format.
 Transaction details (reference number, item, buyer, end user, end use, destination) and all compliance results from prior skill runs or user input.
 
 **Step 3 — Determine compliance status**
-Applies status logic above. Presents status and rationale for user confirmation before building the report.
+Applies the status logic above. Walks through each factor and presents the status and rationale to the user.
 
-**Step 4 — Build the report card**
-Fills the 12-section template with professional, plain-language customer-facing copy. Produces a .docx.
+**Step 4 — Human-in-the-loop confirmation**
+Presents a summary of inputs and the preliminary determination and asks the user to confirm before the final report is built (yes / revise / cancel). The confirmation timestamp is recorded in the report's AI disclosure section. Not skippable.
 
-**Step 5 — Internal version (optional)**
+**Step 5 — Build the report card**
+Fills the 12-section template with professional, plain-language customer-facing copy. Produces a .docx (plus the .json sibling).
+
+**Step 6 — Internal version (optional)**
 Produces a second document with additional internal detail: red-flag checklist, screening hit details, adjudication notes, analyst name. Named `ExChek-ComplianceReport-INTERNAL-YYYY-MM-DD-ShortName.docx`.
 
-**Step 6 — Push to CRM (optional)**
+**Step 7 — Push to CRM (optional)**
 Can attach or log the report in a HubSpot or Salesforce record.
+
+**Step 8 — Donation (optional)**
+ExChek is free; an optional donation is offered at the end (I'll donate now / later / just trying).
 
 ---
 
@@ -94,6 +100,8 @@ Customer-facing document with 12 sections:
 **File names:**
 - Customer version: `ExChek-ComplianceReport-YYYY-MM-DD-ShortName.docx`
 - Internal version: `ExChek-ComplianceReport-INTERNAL-YYYY-MM-DD-ShortName.docx`
+
+Each `.docx` ships with a machine-readable **`.json` sibling** (schema v1.0.0) for CRM/SIEM/GRC ingestion. Because this skill aggregates other skills' outputs, the JSON's `source_determinations` field **references** the underlying classify/CSL/license/country-risk/red-flag reports rather than duplicating their content.
 
 ---
 
@@ -130,4 +138,5 @@ Run these first, then feed results into the Compliance Report Card:
 
 - **Not a government certification.** The report card is a compliance summary, not an export license or regulatory certificate. The disclaimer section makes this clear to recipients.
 - **Aggregator only.** This skill does not independently verify classification, screening, or license determinations — it presents what was provided.
+- **30-day currency caveat.** U.S. export controls change frequently. Every report records the ISO 8601 timestamps at which eCFR and any list data were pulled; determinations older than **30 days** should be re-run before reliance.
 - **Retention.** Retain compliance records per your program and 15 CFR § 762.6 as applicable.

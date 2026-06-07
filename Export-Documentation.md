@@ -41,17 +41,17 @@ Accepts pasted data or references to prior ExChek reports.
 
 ## AES / EEI filing determination
 
-The skill applies 15 CFR 758.1 and Census FTR 30.7 to determine whether AES filing is required or exempt:
+The skill applies 15 CFR 758.1 and Census FTR (15 CFR Part 30, § 30.7) to determine whether AES filing is required or exempt. If either the EAR or Census requires filing, the exporter must file:
 
 | Condition | AES required? |
 |-----------|---------------|
-| Value > $2,500 to most countries | Yes |
+| Value > $2,500 per Schedule B line, to the same consignee, same day, to most countries | Yes |
 | Controlled item (any ECCN, not EAR99) | Yes |
-| License required | Yes |
-| Shipment to Canada (most cases) | Exempt |
-| Value ≤ $2,500 to most countries, EAR99, NLR | Usually exempt |
+| License required (BIS or State) | Yes |
+| Shipment to Canada (most cases) | Exempt (FTR 30.36) |
+| Value ≤ $2,500 per line to most countries, EAR99, NLR | Usually exempt (FTR 30.7) |
 
-The skill cites the specific exemption provision or filing requirement with regulatory references.
+The skill cites the specific exemption provision or filing requirement with regulatory references. (Table rendered with visible borders in the report.)
 
 ---
 
@@ -85,9 +85,11 @@ Sections:
 3. **Packing list annotations** — Line items table, abbreviated DCS
 4. **Shipper's Letter of Instruction (SLI) draft** — All fields
 5. **AES/EEI data elements table** — All required EEI fields
-6. **AI tool disclosure**
+6. **AI Tool Usage & Regulatory-Currency disclosure** — privacy-settings attestation, eCFR pull timestamps, model/platform/skill version/input hash
 
 **File name:** `ExChek-ExportDocs-YYYY-MM-DD-ShortName.docx`
+
+A machine-readable `.json` sibling is written alongside the `.docx` so a freight forwarder or downstream system (CRM, SIEM, GRC) can ingest the package data and metadata.
 
 ---
 
@@ -97,14 +99,17 @@ The DCS is required on the invoice and SLI per 15 CFR 758.6 for most controlled 
 
 > *"These items are controlled by the U.S. Government and authorized for export only to the country of ultimate destination for use by the ultimate consignee or end-user(s) herein identified. They may not be resold, transferred, or otherwise disposed of, to any other country or to any person other than the authorized ultimate consignee or end-user(s), either in their original form or after being incorporated into other items, without first obtaining approval from the U.S. Government or as otherwise authorized by U.S. law and regulations."*
 
+**ITAR items use a different regime.** For USML/ITAR articles the DCS comes from **22 CFR § 123.9** (not § 758.6), and the authorization cited is a DDTC license (e.g. DSP-5) or an ITAR exemption — e.g. **§ 126.7** (AUKUS, final rule effective 2025-12-30) or **§ 126.5** (Canada). This skill's EAR document blocks do not substitute for ITAR paperwork; confirm current ITAR documentation requirements with DDTC.
+
 ---
 
 ## Regulatory references
 
-- 15 CFR § 758.1 — AES filing requirements
+- 15 CFR § 758.1 — AES/EEI filing requirements
 - 15 CFR § 758.6 — Destination Control Statement
-- 15 CFR § 758.3 — Shipper's export declaration
-- Census Bureau FTR 30.7 — AES exemptions
+- 15 CFR Part 758 — Export clearance requirements (responsibilities of parties)
+- Census Bureau FTR (15 CFR Part 30) § 30.7 — AES filing requirements and exemptions
+- Census Bureau FTR § 30.36 — Exemption for shipments to Canada
 
 ---
 
@@ -125,4 +130,5 @@ The DCS is required on the invoice and SLI per 15 CFR 758.6 for most controlled 
 
 - **No actual filing.** The skill prepares all documentation and data but does not submit AES/EEI to the Census Bureau. Use ACE (Automated Commercial Environment) or your freight forwarder for actual filing.
 - **Freight forwarder handoff.** The SLI and AES data table produced by this skill are designed to hand off directly to a freight forwarder.
+- **30-day currency caveat.** U.S. export controls change frequently; an AES determination or document package older than 30 days should be re-run before reliance.
 - **Retention.** Export documentation must be retained per 15 CFR Part 762 (generally 5 years from date of export).

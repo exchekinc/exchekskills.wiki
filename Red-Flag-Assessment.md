@@ -33,20 +33,31 @@ When the user has not provided enough detail, the skill prompts step-by-step for
 
 ## BIS red-flag checklist (Supplement No. 3 to Part 732)
 
-The BIS KYC red-flag indicators include (non-exhaustive):
+BIS has expanded Supplement No. 3 substantially. As of the **2025-11-12 amendment it contains 29 enumerated red flags** (up from the older short list), driven by the advanced-computing / semiconductor / Entity List rulemakings of 2022–2025. The skill **pulls the live text at runtime** and reconciles it against a curated, plain-English version of all 29 flags. The flags are grouped:
 
-| Red flag | Example |
-|----------|---------|
-| Payment / financing | Cash payment for high-value items, unwillingness to use normal financing |
-| Shipping routing | Shipping destination differs from buyer location or billing address |
-| End-use evasion | Customer avoids end-use questions, vague about application |
-| Unusual order | Quantities inconsistent with stated use, orders with no apparent business rationale |
-| Customer knowledge | Customer unfamiliar with the product's basic function |
-| Diversion risk | Goods route through high-risk transit points |
-| Reluctance to provide information | Refuses to identify end user or end use |
-| Prior violations | Known history of EAR violations |
+**Group A — General diversion indicators (Supp. 3 §§ 1–12).** Applies to **every** transaction. Examples:
+- Reluctant to offer end-use information; evasive about domestic use vs. export vs. reexport (§§ 1, 12)
+- Product capabilities don't fit the buyer's line of business or the destination's technical level (§§ 2, 3)
+- Little or no business background; unfamiliar with the product's performance yet still wants it (§§ 4, 6)
+- Cash for an expensive item when terms call for financing (§5)
+- Declines routine installation, training, or maintenance (§7)
+- Vague delivery dates or out-of-the-way destinations; a freight forwarder listed as final destination; abnormal shipping route; packaging inconsistent with the stated method/destination (§§ 8–11)
 
-For each indicator the skill sets **Present?** (Yes / No / Conditional) and captures notes.
+**Group B — Hardware, semiconductor, computing & destination diversion (Supp. 3 §§ 13–23).** Applies when you make or handle controlled hardware, semiconductors, computing items, or 9x515 / "600 series" items. Examples: 9x515/"600 series" "parts"/"components" in quantities inconsistent with known end items, or facts suggesting reexport to a Country Group D:5 destination; "advanced-node IC" production indicators (marketing, technology mismatch, § 744.23 knowledge, FDP thresholds); uncertain ultimate owner/user; license-history uncertainty or servicing of an item altered for a more advanced end use.
+
+**Group C — Entity List, FDP, AI weights & ownership (Supp. 3 §§ 24–29).** Applies when the customer has an Entity List / FDP / ownership dimension. Examples: management or assumed-operations overlap with an Entity List entity (§§ 24–25); Entity List FDP (Footnote 5) / SME FDP product scope (§26); end user physically connected to an advanced-node IC fab (§27); IaaS/compute to train an AI model with ECCN 4E091 weights for an entity HQ'd outside the Supp. 5 to Part 740(a) destinations (§28); **known ownership by an Entity List / MEU-List party (§29)** — which carries an **affirmative duty to determine the ownership percentage and obtain a license if required** (see the 50% Affiliates Rule below).
+
+For each applicable flag the skill sets **Present?** (Yes / No / Conditional) with notes. Groups B and C are noted as non-applicable when the transaction has no hardware/semiconductor/computing/Entity-List dimension, rather than scoring each flag item-by-item.
+
+---
+
+## The BIS "50% Affiliates Rule" (§29 companion)
+
+Red flag §29 (ownership by a listed party) now sits alongside the BIS **Affiliates Rule**:
+
+- **What it is:** On **2025-09-30** BIS adopted an OFAC-style rule under which any entity **≥ 50% owned, individually or in the aggregate, by one or more Entity List or MEU-List parties** is itself subject to the same restrictions — even if not separately listed.
+- **Current status:** **Suspended** by BIS from **2025-11-10 through 2026-11-09**. During the suspension the automatic 50% attribution is paused, **but the §29 affirmative duty to determine ownership and the diligence expectation remain in force**, and the Entity List overlap flags (§§ 24–25) still apply.
+- **How to apply:** When you find any listed-party ownership, determine the aggregate percentage. If it reaches 50%, treat the affiliate as restricted (noting the suspension window). If ownership cannot be determined, treat it as Yes/Conditional and escalate. This is screening/ownership guidance, not legal advice — recommend counsel for borderline ownership.
 
 ---
 
@@ -58,13 +69,16 @@ Asks whether the work involves CUI or classified material. If yes, routes to on-
 **Step 1 — Report folder and format**
 In file-access environments, asks where to save the assessment note and preferred format.
 
-**Step 2 — Collect inputs**
+**Step 2 — Refresh the current red-flag list**
+Pulls the authoritative current text of Supplement No. 3 to Part 732 (via the local MCP from ecfr.gov) and reconciles it against the curated, grouped 29-flag checklist. If the live pull is unavailable, proceeds with the curated checklist and notes the fallback in the report's currency line.
+
+**Step 3 — Collect inputs**
 Gathers party, transaction context, and facts needed for the checklist. Prompts step-by-step when details are missing.
 
-**Step 3 — Run checklist**
-For each BIS red flag, sets Present? (Yes / No / Conditional) with notes from the user's inputs.
+**Step 4 — Run checklist**
+For each applicable BIS red flag, sets Present? (Yes / No / Conditional) with notes from the user's inputs. Group A applies to every transaction; Groups B and C apply only when the item or customer has that dimension. Pays particular attention to the §29 ownership flag and the 50% Affiliates Rule.
 
-**Step 4 — Overall assessment**
+**Step 5 — Overall assessment**
 
 | Result | Meaning |
 |--------|---------|
@@ -72,7 +86,7 @@ For each BIS red flag, sets Present? (Yes / No / Conditional) with notes from th
 | **Red flags present** | Investigate further or escalate |
 | **Conditional** | One or more flags present but explained; note conditions |
 
-**Step 5 — Build and save the note**
+**Step 6 — Build and save the note**
 Fills the Red Flag Assessment Note template (7 sections) and produces a .docx.
 
 ---
@@ -113,6 +127,7 @@ Sections:
 
 ## Notes
 
+- **Live list, not a static 12.** Supplement No. 3 is amended frequently and now runs to **29 enumerated flags** (A/B/C groups). The skill pulls the current text at runtime rather than relying on a fixed list.
 - **Complement to screening.** CSL Search tells you if a party is on a federal list. Red Flag Assessment tells you if the transaction behavior raises concerns even if they're not listed.
 - **Escalation is not automatic.** The skill recommends whether to escalate; the final decision rests with the Export Compliance Officer or legal counsel.
 - **Retention.** Assessment records should be retained per your program and 15 CFR § 762.6 as applicable.

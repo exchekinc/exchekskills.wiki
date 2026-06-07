@@ -1,14 +1,43 @@
 # API Reference
 
-The **ExChek API** provides live eCFR regulatory data for the skills. No authentication required; no payment required. All endpoints return JSON.
+ExChek ships **two MCP servers** with the plugin. Skills talk to them through MCP tools — not raw HTTP — so calls are sanitized, audit-logged, and routed by the data-source gate. No authentication required; no payment required; no PII transits the network.
 
-**Base URL:** `https://api.exchek.us`
+**Hosted API base URL (MCP):** `https://api.exchek.us/mcp`
 
 **Full API reference:** https://docs.exchek.us/docs/api-reference
 
 ---
 
-## eCFR Part endpoints
+## The two MCP servers
+
+| Server | Transport | Where it runs | What it provides |
+|--------|-----------|---------------|------------------|
+| `exchek` (local) | stdio, local-first | Claude Code / desktop (needs a local Node runtime) | eCFR lookups (www.ecfr.gov primary, api.exchek.us fallback), Trade.gov CSL screening, input sanitization, CUI gate, HMAC-chained audit log, `.docx` converter |
+| `exchek-api` (hosted) | HTTP at `https://api.exchek.us/mcp` | Anywhere, including Claude Cowork | eCFR lookups + skill retrieval (`list_skills` / `get_skill` / `get_skill_bundle`). No auth, no PII |
+
+**Local `exchek` tools** include `regulatory_source` (the data-source gate), `ecfr_get_part`, `ecfr_full_text`, `csl_search`, `csl_sources`, `sanitize_input`, `cui_gate`, `audit_log` / `audit_verify` / `audit_tail`, and `report_to_docx`. Screening, sanitization, audit logging, the CUI gate, and report generation always run on this **local** server — regardless of the data-source setting.
+
+**Hosted `exchek-api` tools** cover eCFR part/section structure and full-text search plus skill retrieval. In Claude Cowork the local stdio server cannot spawn, so the hosted server is the one that runs.
+
+---
+
+## `regulatory_source` setting (the data-source gate)
+
+Skills call `regulatory_source` before pulling any CFR text. The setting decides which server serves eCFR data:
+
+| Value | Behavior |
+|-------|----------|
+| `ask` (default) | A one-time, per-session gate lets the user choose (ExChek API recommended). |
+| `local` | Always use the local `exchek` MCP (www.ecfr.gov primary, api.exchek.us fallback, cached on-machine). |
+| `api` | Always use the hosted `exchek-api` MCP at `https://api.exchek.us/mcp`. |
+
+Only **CFR part numbers and search terms** ever transit the hosted API — never item descriptions, party names, or results. In Claude Cowork, choose `api` (the local stdio server can't spawn there).
+
+---
+
+## eCFR Part endpoints (hosted HTTP)
+
+The hosted service also exposes plain HTTP/JSON eCFR endpoints under `https://api.exchek.us`. Skills reach this data through the MCP tools above; the routes below document the underlying data surface.
 
 These endpoints return the full structure of a given CFR Part as JSON. Skills use them to apply regulatory logic with current rule text.
 
@@ -66,9 +95,9 @@ Skills traverse the node tree to find applicable sections and cite specific part
 
 ---
 
-## eCFR fallback endpoints
+## eCFR source endpoints
 
-If the ExChek API returns a 503 or is unreachable, skills fall back to the official eCFR developer API:
+Under the **local** `exchek` MCP, the primary regulatory source is the official eCFR developer API at www.ecfr.gov (the hosted api.exchek.us is the automatic fallback; the source used is recorded on every response). Under the **hosted** `exchek-api` MCP, api.exchek.us serves the data directly.
 
 | Endpoint | Description |
 |----------|-------------|
@@ -81,7 +110,7 @@ The eCFR API requires no key and returns the same node structure.
 
 ## Trade.gov CSL API (CSL Search skill only)
 
-The [CSL Search](CSL-Search) skill uses the Trade.gov API — a separate system from the ExChek API. This one requires a **free API key** from developer.trade.gov.
+The [CSL Search](CSL-Search) skill screens parties against the Trade.gov Consolidated Screening List — a separate system from the eCFR data. Screening runs through the **local** `exchek` MCP (`csl_search` / `csl_sources`), so it requires Claude Code or a desktop runtime and is not available in Cowork. This one needs a **free API key** from developer.trade.gov.
 
 | Endpoint | Description |
 |----------|-------------|
@@ -107,7 +136,7 @@ Full parameter list: [developer.trade.gov](https://developer.trade.gov/api-detai
 
 ## Rate limits and availability
 
-The ExChek API has no documented rate limits for normal skill use. If you encounter a 503, skills automatically fall back to the eCFR API.
+Neither MCP server has documented rate limits for normal skill use. The local `exchek` MCP uses www.ecfr.gov as its primary source and falls back to api.exchek.us automatically if it is unreachable.
 
 The Trade.gov CSL API is maintained by ITA. Check developer.trade.gov for current status and rate limit terms.
 
@@ -115,6 +144,4 @@ The Trade.gov CSL API is maintained by ITA. Check developer.trade.gov for curren
 
 ## Keeping data current
 
-The ExChek API pulls from live eCFR data. Skills call the API at runtime to get current regulatory text — they do not cache Part data between runs.
-
-For manual installations that need offline data, the ExChek refresh script (available in the private repo) can pre-fetch and store Part data locally.
+Both servers serve live eCFR data. The local `exchek` MCP fetches current regulatory text at runtime and caches part structure on-machine (24h) so repeat lookups stay fast; the hosted `exchek-api` MCP is edge-cached. Every response records the source and pull timestamp, and any determination older than **30 days** should be re-run.

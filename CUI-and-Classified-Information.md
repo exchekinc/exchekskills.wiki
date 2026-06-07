@@ -1,18 +1,24 @@
 # CUI and Classified Information
 
-Every ExChek skill begins with a **three-question gate** and halts immediately if any answer is "yes":
+This is a **cross-cutting gate that every ExChek skill enforces at entry** — Step 0, before any item or party information is collected. Each skill begins with a **three-question gate** and halts immediately if any answer is "yes":
 
 1. Does the work involve **Controlled Unclassified Information (CUI)**?
 2. Does it involve **classified material**?
-3. Does it involve an **ITAR § 126.18 foreign-national release**?
+3. Does it involve an **ITAR § 126.18 retransfer/release authorization** (technical data a TAA / MLA / exemption permits sharing only with specific foreign-person dual / third-country nationals)?
 
-Cloud-based AI agents — including Claude web, ChatGPT, and Perplexity — must **never** be used to process CUI, classified, or ITAR § 126.18 export control information.
+Cloud-hosted AI agents — including Claude web, Claude Desktop, Claude CoWork, ChatGPT, Perplexity, Gemini, and Cursor's cloud modes — must **never** be used to process CUI, classified, or retransfer-controlled ITAR technical data unless the environment is certified for it.
 
 ---
 
 ## Why this matters
 
 Export control classifications, ITAR-controlled technology data, and program-specific items may constitute CUI under the National Archives CUI Program (32 CFR Part 2002). Classified information is subject to additional handling requirements under E.O. 13526. Processing either through a commercial cloud API or cloud-hosted LLM is not authorized.
+
+Sending restricted content (item descriptions, specs, source code, party lists) to a third-party cloud LLM can violate several regimes at once:
+
+- **Agency / contractor security requirements** — 32 CFR Part 2002, DFARS 252.204-7012, NIST SP 800-171, CMMC 2.0.
+- **ITAR retransfer rules** — 22 CFR § 127.1 and § 126.18 authorization conditions (a cloud send is an unauthorized retransfer).
+- **EAR deemed-export rules** — 15 CFR § 734.2(b), where the cloud provider's staff includes foreign persons without a deemed-export license.
 
 Violating CUI handling requirements carries real consequences — civil penalties, loss of clearances, and potential criminal liability depending on the classification level and context.
 
@@ -22,9 +28,9 @@ Violating CUI handling requirements carries real consequences — civil penaltie
 
 At the start of every skill, you'll be asked:
 
-> 1. Does this involve **Controlled Unclassified Information (CUI)**?
-> 2. Does this involve **classified material**?
-> 3. Does this involve an **ITAR § 126.18 foreign-national release** (controlled technology transfer to foreign-person employees)?
+> 1. Does this involve **Controlled Unclassified Information (CUI)** — e.g. CUI-marked or ITAR-controlled technical data, CUI under a government contract, or Law Enforcement Sensitive (LES) material?
+> 2. Does this involve **classified material** at any level (Confidential / Secret / Top Secret / SCI)?
+> 3. Does this involve **ITAR technical data subject to a § 126.18 retransfer/release authorization** (a TAA / MLA / exemption that limits release to specific foreign-person dual / third-country nationals)?
 >
 > Please answer **Yes**, **No**, or **Don't know** for each.
 
