@@ -8,14 +8,14 @@ ExChek's core is free and always will be: classification analysis, jurisdiction 
 
 ## The Official Classification Memorandum (PDF) — $1 per report
 
-The flagship Enterprise document: a branded, audit-ready **21-page classification memorandum** with native pagination, a document-control block, an executive summary with risk posture, the full Order-of-Review analysis (Steps 1–6, including the "specially designed" catch/release), encryption/software analysis, license determination, screening and red-flag tables, AI-usage and regulatory-currency disclosures, and a reviewer certification page.
+The flagship Enterprise document: a branded, audit-ready **~28-page classification memorandum** with native pagination, a document-control block, an executive summary with risk posture, the full Order-of-Review analysis (Steps 1–6, including the "specially designed" catch/release), encryption/software analysis, license determination, screening and red-flag tables, AI-usage and regulatory-currency disclosures, and a reviewer certification page.
 
 It is the same analysis the free flow produces — rendered as the document an enterprise compliance program (or a regulator) expects to see. The free local Word report remains **Option 1** and the default in [ECCN Classification](ECCN-Classification); the Memorandum PDF is **Option 2**, offered at report time.
 
 | | |
 |---|---|
 | **Price** | $1.00 per rendered document — flat rate, prepaid credits, no subscription, no base fee |
-| **What you get** | A 21-page branded PDF, delivered as a 1-hour download link (see below) |
+| **What you get** | A ~28-page branded PDF, delivered as a 1-hour download link (see below) |
 | **Same analysis** | Identical determination logic to the free local Word report — Enterprise renders it as a finished, audit-ready document |
 | **In-skill** | `exchek-classify` offers this as **Option 2** at report time; the free local Word report stays Option 1 and the default. See [Document Converter](Document-Converter) |
 

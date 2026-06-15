@@ -45,7 +45,7 @@ The skill asks upfront whether the work involves Controlled Unclassified Informa
 **Step 1 — Deliverable, report folder, and format**
 In the same opening question set, the skill asks which deliverable you want:
 - **Option 1 — Free Word report (default)** — the audit-ready .docx built locally from the bundled template; everything stays on your machine.
-- **Option 2 — Official ExChek PDF, $1 per report ([Enterprise](Enterprise))** — the branded 21-page classification memorandum rendered by the ExChek API. Requires an ExChek Enterprise account; you can buy prepaid report credits ($1 each, one-time) at app.exchek.us and connect mid-flow. The choice is only executed at report time (Step 6), so classification proceeds either way. Not offered if the Step 0 gate flagged CUI/classified — that is a cloud render.
+- **Option 2 — Official ExChek PDF, $1 per report ([Enterprise](Enterprise))** — the branded ~28-page classification memorandum rendered by the ExChek API. Requires an ExChek Enterprise account; you can buy prepaid report credits ($1 each, one-time) at app.exchek.us and connect mid-flow. The choice is only executed at report time (Step 6), so classification proceeds either way. Not offered if the Step 0 gate flagged CUI/classified — that is a cloud render.
 
 In environments with file access (Claude Code, Claude Desktop, Cursor, CoWork), the skill also asks where to save reports and whether you want Word (.docx) or Apple Pages. (Dashboard sync, when applicable, is offered here too — see [Dashboard sync](#dashboard-sync-enterprise-opt-in) below.)
 
@@ -101,7 +101,7 @@ All report tables render with **visible borders** (v3.5.0). Every .docx is accom
 
 ## Official Classification PDF (Option 2 — Enterprise, $1 per report)
 
-The free local Word report (Option 1) is always the default. As an alternative at report time, **ExChek Enterprise** renders the **official branded classification memorandum**: a 21-page PDF with native page numbering, document-control block, executive summary, full Order-of-Review analysis, screening tables, and signature page — the same document an enterprise compliance program (or a regulator) expects to see. It is the same analysis the free flow produces, rendered as a finished document. See [Enterprise](Enterprise).
+The free local Word report (Option 1) is always the default. As an alternative at report time, **ExChek Enterprise** renders the **official branded classification memorandum**: a ~28-page PDF with native page numbering, document-control block, executive summary, full Order-of-Review analysis, screening tables, and signature page — the same document an enterprise compliance program (or a regulator) expects to see. It is the same analysis the free flow produces, rendered as a finished document. See [Enterprise](Enterprise).
 
 - **Credentials first.** Resolution order: the `https://api.exchek.us/mcp/pro` OAuth connector (preferred on claude.ai/Claude Desktop), the plugin `enterprise_api_key` setting, `EXCHEK_API_KEY`, or a pasted key (never on claude.ai/Desktop — use the connector). No account → sign in and buy credits at app.exchek.us ($1 per report). Nothing is fetched or built without valid credentials.
 - **Draft → review → finalize.** Watermarked draft previews are **free and unlimited** (consume no credit, never stored); only the final clean render charges **1 credit ($1)**. The skill renders a draft, reviews it with you, applies corrections, and re-renders drafts freely — it never finalizes a memo you have not reviewed as a draft.

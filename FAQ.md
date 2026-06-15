@@ -195,7 +195,7 @@ Yes — the whole compliance core is free, and there are **no donations** (the o
 
 **Q: What's the Enterprise edition / dashboard?**
 
-Enterprise is a paid layer on top of the free core, selected by the `edition` setting (`ask` / `free` / `enterprise`; the [Setup](Setup) wizard sets it). It adds two things: the **Official Classification Memorandum** PDF (a branded, audit-ready, 21-page memo — the same analysis as the free flow), and opt-in sync to the compliance dashboard at **https://app.exchek.us**. The dashboard tracks your Transactions pipeline, runs a Screening Center for continuous monitoring, keeps a Products registry, Regulatory Radar, an eCFR Workbench with team notes, a Document vault, and an Audit-Readiness Score (0–100). In the **free** edition there are no mid-flow Enterprise asks. See [Enterprise](Enterprise).
+Enterprise is a paid layer on top of the free core, selected by the `edition` setting (`ask` / `free` / `enterprise`; the [Setup](Setup) wizard sets it). It adds two things: the **Official Classification Memorandum** PDF (a branded, audit-ready, ~28-page memo — the same analysis as the free flow), and opt-in sync to the compliance dashboard at **https://app.exchek.us**. The dashboard tracks your Transactions pipeline, runs a Screening Center for continuous monitoring, keeps a Products registry, Regulatory Radar, an eCFR Workbench with team notes, a Document vault, and an Audit-Readiness Score (0–100). In the **free** edition there are no mid-flow Enterprise asks. See [Enterprise](Enterprise).
 
 ---
 
