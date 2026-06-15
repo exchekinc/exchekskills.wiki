@@ -2,7 +2,7 @@
 
 **Skill name:** `exchek-license` | **Folder:** `exchek-skill-license`
 
-Determines whether a **license is required** or a **license exception** may be used for an export or reexport under the EAR. Given an ECCN, destination country, and end user/end use, the skill applies the Commerce Country Chart (15 CFR Part 738) and evaluates license exceptions (Part 740), then produces a short, audit-ready **license determination memo**. **No paid API required.** Free; optional donation.
+Determines whether a **license is required** or a **license exception** may be used for an export or reexport under the EAR. Given an ECCN, destination country, and end user/end use, the skill applies the Commerce Country Chart (15 CFR Part 738) and evaluates license exceptions (Part 740), then produces a short, audit-ready **license determination memo**. **No paid API required.** Free.
 
 ---
 
@@ -57,8 +57,8 @@ Before generating the memo, presents a summary of inputs and the preliminary det
 **Step 6 — Build the memo**
 Fills the license determination memo template (11 sections) and produces a .docx with a JSON sibling.
 
-**Step 7 — Suggest donation**
-ExChek is free. Offers: donate now / donate later / just trying.
+**Step 7 — Wrap up**
+Offers the logical next ExChek step (drafting the export docs). After the final confirmation, the skill can also **mirror this pipeline stage to the app.exchek.us dashboard** — see [Dashboard sync](#dashboard-sync-enterprise-opt-in) below. The free flow is complete on its own.
 
 ---
 
@@ -118,6 +118,12 @@ The memo has 11 sections:
 | Score overall transaction risk | [Risk Triage](Risk-Triage) |
 
 → See [Skill Chains and Workflows](Skill-Chains-and-Workflows) for end-to-end flows.
+
+---
+
+## Dashboard sync (Enterprise, opt-in)
+
+This skill can **mirror its pipeline stage to the Transactions page at app.exchek.us** — recording `license` with the determination (`NLR`, the exception symbol, or `license required`) via `record_compliance_event`. Sync is **metadata-only** (stage/status only — never item or party details, file contents, or analysis) and runs only under three gates: the **Step 0 CUI gate** (flagged → prohibited, never asked), an **authenticated ExChek API connection** (none → skipped silently, no upsell for free users), and your **consent** (the `transaction_sync` setting; default asks once, folded into the opening questions). Recording is fire-and-forget — a failure leaves your local audit log complete. See [Enterprise](Enterprise).
 
 ---
 

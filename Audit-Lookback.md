@@ -2,7 +2,7 @@
 
 **Skill name:** `exchek-audit-lookback` | **Folder:** `exchek-skill-audit-lookback`
 
-Runs a **retrospective audit on historical shipments or transactions** (CSV or CRM export). Re-screens parties against current CSL, re-checks ECCNs and license determinations against today's rules, and produces a **self-audit report** with findings (High/Medium/Low severity), overall risk rating, and remediation suggestions. Consumes historical data — does not classify or screen itself. Free; optional donation.
+Runs a **retrospective audit on historical shipments or transactions** (CSV or CRM export). Re-screens parties against current CSL, re-checks ECCNs and license determinations against today's rules, and produces a **self-audit report** with findings (High/Medium/Low severity), overall risk rating, and remediation suggestions. Consumes historical data — does not classify or screen itself.
 
 ---
 
@@ -49,7 +49,7 @@ User attests AI platform tier (Claude Enterprise / ChatGPT Enterprise / Workspac
 In file-access environments, asks where to save the self-audit report, preferred format, and the audit **mode**:
 
 - **Full audit** — re-screen all parties, re-check all ECCNs and licenses against today's rules.
-- **Delta-since-date mode** — pass a prior audit date (`as_of_date`, ISO 8601 `YYYY-MM-DD`; validated as in the past and flagged if older than ~5 years); the skill compares the baseline to today and surfaces only what changed since then — parties added to lists, ECCN/USML revisions (e.g. the Sept 15, 2025 USML Targeted Revisions Final Rule, AC/S IFRs), new license requirements or narrowed exception scope, expired/amended General Licenses, FDP Rule expansion, and new Federal Register final rules. Each delta finding records the prior rule state, the current state (citation + FR date), and the change's effective date. Faster for rolling quarterly/annual lookbacks.
+- **Delta-since-date mode** — pass a prior audit date (`as_of_date`, ISO 8601 `YYYY-MM-DD`; validated as in the past and flagged if older than ~5 years); the skill compares the baseline to today and surfaces only what changed since then — parties added to lists, ECCN/USML revisions (e.g. the Sept 15, 2025 USML Targeted Revisions Final Rule, AC/S IFRs), new license requirements or narrowed exception scope, expired/amended General Licenses, FDP Rule expansion, and new Federal Register final rules. Rather than working from the model's memory, this mode starts from the actual rulemaking record: it pulls the changes since `as_of_date` from the free, no-auth `get_rule_changes` tool (the **regulatory radar**), so each delta finding records the prior rule state, the current state (citation + FR date), and the change's effective date as sourced from that record. Faster for rolling quarterly/annual lookbacks.
 
 **Step 2 — Collect historical data**
 User provides CSV or CRM export. The skill parses and validates columns; summarizes: number of transactions, date range, unique parties.
@@ -128,5 +128,4 @@ Sections:
 - **Enforcement-precedent context.** Where a finding clearly matches an enforcement theme — VSD scoping error, repeat-violation aggravator, subsidiary/transshipment diversion, or FDP Rule exposure — the report may cite one precedent in a single sentence as assistive context, never as a legal conclusion.
 - **30-day currency caveat.** Every report records the timestamps at which eCFR and list data were pulled; determinations older than **30 days** should be re-run before reliance. The skill also emits a `.json` sibling (schema v1.0.0) alongside the `.docx` for CRM/SIEM/GRC ingestion.
 - **BIS voluntary self-disclosure.** If the lookback uncovers potential violations, the user should consult legal counsel and consider BIS voluntary self-disclosure (15 CFR Part 764, Supplement No. 1).
-- **Donation.** ExChek is free; an optional donation is offered at the end.
 - **Retention.** Self-audit reports should be retained per your program and 15 CFR § 762.6 as applicable.

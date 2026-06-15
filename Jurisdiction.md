@@ -2,7 +2,7 @@
 
 **Skill name:** `exchek-jurisdiction` | **Folder:** `exchek-skill-jurisdiction`
 
-Guides users through a **jurisdiction-only** analysis to answer "is it ITAR or EAR?" via a four-step questionnaire. Produces a short, audit-ready **jurisdiction memo** with recommended next steps (DDTC vs. BIS). Does **not** assign an ECCN or USML category — use [ECCN Classification](ECCN-Classification) after. Free; optional donation.
+Guides users through a **jurisdiction-only** analysis to answer "is it ITAR or EAR?" via a four-step questionnaire. Produces a short, audit-ready **jurisdiction memo** with recommended next steps (DDTC vs. BIS). Does **not** assign an ECCN or USML category — use [ECCN Classification](ECCN-Classification) after. Free.
 
 ---
 
@@ -57,11 +57,13 @@ Walks through four steps:
 **Step 4 — Build the memo**
 Fills the Jurisdiction Determination Memo template and produces a .docx.
 
-**Step 5 — Suggest donation and next steps**
+**Step 5 — Next steps**
 Recommends the next skill based on the result:
 - **EAR** → run [ECCN Classification](ECCN-Classification)
 - **ITAR** → contact DDTC or classify under USML
 - **Uncertain** → submit CJ request per 22 CFR § 120.4 before exporting
+
+After the final confirmation, the skill can also **mirror this pipeline stage to the app.exchek.us dashboard** — see [Dashboard sync](#dashboard-sync-enterprise-opt-in) below.
 
 ---
 
@@ -107,6 +109,12 @@ If the questionnaire result is **Uncertain**, do not export until jurisdiction i
 | Encryption item? | [Encryption](Encryption) |
 
 → See [Skill Chains and Workflows](Skill-Chains-and-Workflows) for end-to-end flows.
+
+---
+
+## Dashboard sync (Enterprise, opt-in)
+
+This skill can **mirror its pipeline stage to the Transactions page at app.exchek.us** — recording `jurisdiction` with the result (`EAR` or `ITAR`) via `record_compliance_event`. Sync is **metadata-only** (stage/status only — never item or party details, file contents, or analysis) and runs only under three gates: the **Step 0 CUI gate** (flagged → prohibited, never asked), an **authenticated ExChek API connection** (none → skipped silently, no upsell for free users), and your **consent** (the `transaction_sync` setting; default asks once, folded into the opening questions). Recording is fire-and-forget — a failure leaves your local audit log complete. See [Enterprise](Enterprise).
 
 ---
 

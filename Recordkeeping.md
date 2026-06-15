@@ -2,7 +2,7 @@
 
 **Skill name:** `exchek-recordkeeping` | **Folder:** `exchek-skill-recordkeeping`
 
-Produces a **retention schedule and checklist** under **15 CFR Part 762** (EAR) and, where applicable, **22 CFR Part 122** (ITAR), tailored to your company's specific activities. Lists what to retain, how long, and in what form for classification memos, license determinations, screening records, shipment documents, AES filings, deemed export reviews, and encryption reports. Free; optional donation.
+Produces a **retention schedule and checklist** under **15 CFR Part 762** (EAR) and, where applicable, **22 CFR Part 122** (ITAR), tailored to your company's specific activities. Lists what to retain, how long, and in what form for classification memos, license determinations, screening records, shipment documents, AES filings, deemed export reviews, and encryption reports.
 
 ---
 
@@ -130,5 +130,6 @@ A machine-readable `.json` sibling is written alongside each `.docx` so downstre
 
 - **EAR + ITAR.** If your company has ITAR items, the skill adds ITAR retention requirements alongside EAR. Select "EAR + ITAR" when prompted.
 - **Storage format.** EAR and ITAR both accept reproducible copies (digital records are acceptable). The schedule notes format requirements per the regulations.
+- **Document vault (Enterprise, optional).** Enterprise's optional **Document vault** on the **app.exchek.us** dashboard retains rendered memoranda, organized for 15 CFR Part 762, so the deliverables this schedule covers can be stored and immediately retrieved in one place. The schedule and the local Word reports remain fully usable without it. See [Enterprise](Enterprise).
 - **30-day currency caveat.** U.S. export controls change frequently; a schedule older than 30 days should be re-run before reliance.
 - **Legal review recommended.** While the schedule is based on the regulations, legal or compliance counsel should review before formal adoption as policy.

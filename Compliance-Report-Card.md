@@ -2,7 +2,7 @@
 
 **Skill name:** `exchek-compliance-report` | **Folder:** `exchek-skill-compliance-report`
 
-Generates a **CARFAX-style customer-facing compliance summary** — a single trust document that aggregates classification, screening, license determination, country risk, and red-flag results with a clear status: **PASS / CONDITIONAL / HOLD**. Designed to be sent to a buyer, distributor, or compliance counterpart. Does not perform classification or screening itself — it aggregates results from other ExChek skills. Free; optional donation.
+Generates a **CARFAX-style customer-facing compliance summary** — a single trust document that aggregates classification, screening, license determination, country risk, and red-flag results with a clear status: **PASS / CONDITIONAL / HOLD**. Designed to be sent to a buyer, distributor, or compliance counterpart. Does not perform classification or screening itself — it aggregates results from other ExChek skills.
 
 ---
 
@@ -75,9 +75,6 @@ Produces a second document with additional internal detail: red-flag checklist, 
 
 **Step 7 — Push to CRM (optional)**
 Can attach or log the report in a HubSpot or Salesforce record.
-
-**Step 8 — Donation (optional)**
-ExChek is free; an optional donation is offered at the end (I'll donate now / later / just trying).
 
 ---
 

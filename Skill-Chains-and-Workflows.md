@@ -10,6 +10,7 @@ The simplest, safest way to run any multi-skill workflow below is through the **
 
 - **Routes commands** to the right sub-skill (`/exchek classify …`, `/exchek screen …`, `/exchek license …`, `/exchek report`, etc.).
 - **Tracks each transaction** end-to-end — classification → screening → license → documentation — in `.exchek/state/transactions.jsonl`, and flags **incomplete** workflows so nothing is half-finished.
+- **Auto-assembles the pipeline on the dashboard.** On Enterprise, the same transactions populate the **Transactions** view at app.exchek.us as your skills run — the pipeline fills itself, opt-in and metadata-only (stage, status, ECCN references; never item specs, party details, or analysis). See [Enterprise](Enterprise).
 - **Flags stale screenings** for re-screening (default 90-day cadence) and recalls **prior determinations** so you don't redo work.
 - **Surfaces the single next action** and an Audit Readiness posture every time you run `/exchek`.
 

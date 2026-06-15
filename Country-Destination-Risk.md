@@ -2,7 +2,7 @@
 
 **Skill name:** `exchek-country-risk` | **Folder:** `exchek-skill-country-risk`
 
-For a given **country**, produces a **one-page summary** of embargo/sanctions status, Entity List/MEU density, typical license expectations, and high-level red flags. Used for deal review, territory planning, CRM planning, and due diligence. Does **not** screen parties or classify items. Free; optional donation.
+For a given **country**, produces a **one-page summary** of embargo/sanctions status, Entity List/MEU density, typical license expectations, and high-level red flags. Used for deal review, territory planning, CRM planning, and due diligence. Does **not** screen parties or classify items.
 
 ---
 

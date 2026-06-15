@@ -2,7 +2,7 @@
 
 **Skill name:** `exchek-setup` | **Folder:** `exchek-setup` | **Command:** `/exchek setup`
 
-First-run setup wizard for the ExChek Engine. It verifies your company profile, confirms report defaults, tests API connectivity, sets the regulatory-data source, sets telemetry preferences, confirms compliance contacts, then proves the engine works with a **live compliance demo** before you ever leave setup — and arms the engine. This is not a form; it is the moment your compliance engine comes online. Free; optional donation.
+First-run setup wizard for the ExChek Engine. It verifies your company profile, confirms report defaults, tests API connectivity, sets the regulatory-data source, lets you pick your edition (free or Enterprise), sets telemetry preferences, confirms compliance contacts, then proves the engine works with a **live compliance demo** before you ever leave setup — and arms the engine. This is not a form; it is the moment your compliance engine comes online. Free.
 
 When complete, it writes verified state to `.exchek/state/setup-complete.json` so subsequent skills know the engine is armed.
 
@@ -27,7 +27,16 @@ The wizard reads `.exchek/config.json` (pre-populated for paid-tier customers, o
 
 **Step 2 — Verify report defaults.** Report prefix, report folder, from-name/title, ECO for approval, primary analyst, and AI tool name. These auto-populate into every report the engine generates.
 
-**Step 3 — Test the ExChek API MCP.** Probes the hosted ExChek API MCP for reachability. If connected, reports "Connected"; if not, notes that the local MCP still works against ecfr.gov directly. It then surfaces the configured **regulatory data source** (`ask` / `local` / `api`) and reminds you it can be changed in plugin config (default `ask` — ExChek API recommended).
+**Step 3 — Test the ExChek API MCP, then choose your edition.** Probes the hosted ExChek API MCP for reachability. If connected, reports "Connected"; if not, notes that the local MCP still works against ecfr.gov directly. It then surfaces the configured **regulatory data source** (`ask` / `local` / `api`) and reminds you it can be changed in plugin config (default `ask` — ExChek API recommended).
+
+It then asks you to **pick an edition** (skipped in one line if `edition` is already set in plugin config or `.exchek/config.json`):
+
+- **Free** — every skill, full classification/screening/license analysis, local audit-ready `.docx` reports, and both regulatory MCP servers. Everything stays on your machine; no account, no key, ever.
+- **Enterprise — $1 per report, no subscription** — everything in Free, plus the official branded PDF memorandum and your live dashboard at app.exchek.us (Transactions, Screening Center, Products registry, Regulatory Radar, vault, team sharing). See [Enterprise](Enterprise).
+
+Your answer is written to `.exchek/config.json` as `"edition": "free" | "enterprise"`, and both choices are respected everywhere: free means skills never interrupt the flow with Enterprise asks; Enterprise means skills default to offering the PDF and the dashboard-sync consent. You can change editions anytime by re-running setup or editing plugin config.
+
+If you choose Enterprise, setup confirms your credentials: the **`enterprise_api_key`** plugin setting (stored in your OS keychain), or the OAuth **`https://api.exchek.us/mcp/pro`** connector on claude.ai / Claude Desktop. If you have neither yet, it points you to app.exchek.us to sign in and buy prepaid credits — your key is shown once at purchase.
 
 **Step 4 — CRM/ERP connectors (paid tier, optional).** Checks whether the connector skill is installed. On the free public plugin it is not, so this step is skipped silently.
 
@@ -71,8 +80,9 @@ Step 7 — First Compliance Run
 {
   "complete": true,
   "completed_at": "{ISO timestamp}",
-  "steps_completed": ["company_profile", "report_defaults", "api_connectivity",
+  "steps_completed": ["company_profile", "report_defaults", "api_connectivity", "edition",
                       "connectors", "telemetry", "compliance_contacts", "first_compliance_run"],
+  "edition": "free | enterprise",
   "engine_version": "{from config}",
   "api_reachable": true,
   "cloud_telemetry": false,

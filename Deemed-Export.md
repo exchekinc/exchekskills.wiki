@@ -2,7 +2,7 @@
 
 **Skill name:** `exchek-deemed-export` | **Folder:** `exchek-skill-deemed-export`
 
-Applies **15 CFR 734.2(b)** to determine whether a **release of technology or source code to a foreign national** is a deemed export under the EAR. Covers foreign national status, technology vs. software, fundamental research and other carve-outs, and license/exception for the deemed-export "destination." Produces a short **Deemed Export Review Memo** with a clear conclusion. Does not classify or screen. Free; optional donation.
+Applies **15 CFR 734.2(b)** to determine whether a **release of technology or source code to a foreign national** is a deemed export under the EAR. Covers foreign national status, technology vs. software, fundamental research and other carve-outs, and license/exception for the deemed-export "destination." Produces a short **Deemed Export Review Memo** with a clear conclusion. Does not classify or screen.
 
 ---
 

@@ -2,7 +2,7 @@
 
 **Skill name:** `exchek-export-docs` | **Folder:** `exchek-skill-export-docs`
 
-Drafts **export documentation and AES/EEI data elements** from shipment, classification, and screening inputs. Produces a commercial invoice export block (with full Destination Control Statement), packing list annotations, Shipper's Letter of Instruction (SLI), and AES/EEI data table. Flags when AES filing is required vs. exempt. **Prep only — no actual AES/EEI filing.** Free; optional donation.
+Drafts **export documentation and AES/EEI data elements** from shipment, classification, and screening inputs. Produces a commercial invoice export block (with full Destination Control Statement), packing list annotations, Shipper's Letter of Instruction (SLI), and AES/EEI data table. Flags when AES filing is required vs. exempt. **Prep only — no actual AES/EEI filing.** Free.
 
 ---
 
@@ -123,6 +123,12 @@ The DCS is required on the invoice and SLI per 15 CFR 758.6 for most controlled 
 | Score overall risk | [Risk Triage](Risk-Triage) |
 
 → See [Skill Chains and Workflows](Skill-Chains-and-Workflows) for full pre-shipment flow.
+
+---
+
+## Dashboard sync (Enterprise, opt-in)
+
+This skill can **mirror its pipeline stage to the Transactions page at app.exchek.us** — recording `export_docs` with the AES result (`AES required` or `AES exempt`) via `record_compliance_event`, the final stage of the classify → jurisdiction → screen → license → export-docs pipeline. Sync is **metadata-only** (stage/status only — never item or party details, file contents, or analysis) and runs only under three gates: the **Step 0 CUI gate** (flagged → prohibited, never asked), an **authenticated ExChek API connection** (none → skipped silently, no upsell for free users), and your **consent** (the `transaction_sync` setting; default asks once, folded into the opening questions). Recording is fire-and-forget — a failure leaves your local audit log complete. See [Enterprise](Enterprise).
 
 ---
 

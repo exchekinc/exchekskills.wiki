@@ -22,6 +22,8 @@ Sending restricted content (item descriptions, specs, source code, party lists) 
 
 Violating CUI handling requirements carries real consequences — civil penalties, loss of clearances, and potential criminal liability depending on the classification level and context.
 
+This gate is exactly why CUI, classified, and § 126.18 matter must **never** be sent to the hosted ExChek API or dashboard. The hosted API and dashboard receive only opt-in metadata — never item specs, party details, file contents, or analysis — so the free local report (Option 1) exists precisely for restricted work: it keeps the memo and its underlying content on-machine, with nothing transmitted off the environment.
+
 ---
 
 ## The three-question gate

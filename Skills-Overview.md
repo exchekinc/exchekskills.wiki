@@ -40,7 +40,7 @@ The ExChek Engine hub. Routes commands to the right skill, tracks every transact
 ### [Setup](Setup)
 **Skill:** `exchek-setup` | **Folder:** `exchek-setup`
 
-First-run setup wizard for the ExChek Engine. Confirms the company profile and report defaults, sets the regulatory data source, tests connectivity, sets telemetry preferences, runs a live compliance demo, and arms the engine.
+First-run setup wizard for the ExChek Engine. Confirms the company profile and report defaults, sets the regulatory data source, picks your edition (free or Enterprise — see [Enterprise](Enterprise)), tests connectivity, sets telemetry preferences, runs a live compliance demo, and arms the engine.
 
 **When to use:** "Set up ExChek", "Run first-run setup", automatically on first use.
 
@@ -79,7 +79,7 @@ Classify items for U.S. export control under 15 CFR Part 774 (CCL) and 22 CFR Pa
 
 **When to use:** "Classify this item for export", "What's the ECCN for…?", "Export classification memo for [product]"
 
-**Output:** Classification Report (12 sections, .docx)
+**Output:** Classification Report — the free local Word report (Option 1, default); Enterprise customers can also render the $1 [Official Classification Memorandum](Enterprise) PDF (Option 2)
 
 ---
 

@@ -2,7 +2,7 @@
 
 **Skill name:** `exchek-partner-compliance` | **Folder:** `exchek-skill-partner-compliance`
 
-Generates a **compliance requirements pack for distributors, resellers, and OEM partners** covering screening expectations, re-export assurances, recordkeeping obligations, and optional flow-down contract language. Aligns with EAR (15 CFR Parts 730–774) and ITAR (22 CFR Parts 120–130) where applicable. Does not classify or screen. Free; optional donation.
+Generates a **compliance requirements pack for distributors, resellers, and OEM partners** covering screening expectations, re-export assurances, recordkeeping obligations, and optional flow-down contract language. Aligns with EAR (15 CFR Parts 730–774) and ITAR (22 CFR Parts 120–130) where applicable. Does not classify or screen.
 
 ---
 

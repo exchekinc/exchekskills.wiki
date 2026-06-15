@@ -8,6 +8,16 @@ As of **v3.5.0**, report `.docx` tables **always render with visible borders**. 
 
 ---
 
+## Two ways to get a finished report
+
+This converter produces **Option 1 — the free local Word (.docx) report — which is the default.** It runs on your machine, costs nothing, requires no key or account, and is what every ExChek skill delivers unless you choose otherwise. For sensitive work it is the right choice: the memo never leaves your machine.
+
+**Option 2** is the **Enterprise Official Classification Memorandum PDF ($1)** — a branded, 21-page, audit-ready PDF rendered by the ExChek API, offered as an alternative at report time. It is the same analysis, rendered as the document a regulator or enterprise program expects. See [Enterprise](Enterprise) for pricing, the draft→review→finalize flow, and how it is delivered.
+
+The rest of this page documents Option 1 — the converter and its output.
+
+---
+
 ## When to use
 
 - You have an **existing** ExChek report as a `.md` file and want to convert it to Word (.docx)

@@ -66,6 +66,7 @@ The plugin ships **20 skills**: 16 core compliance skills plus 4 engine skills.
 - [Skills Overview](Skills-Overview) — All 20 skills at a glance with use cases
 
 **Reference**
+- [Enterprise](Enterprise) — The $1 Official Classification Memorandum PDF and the app.exchek.us compliance dashboard
 - [API Reference](API-Reference) — Both MCP servers (local `exchek` + hosted `exchek-api`), eCFR data, full-text search
 - [CUI and Classified Information](CUI-and-Classified-Information) — On-prem requirements for sensitive work
 - [Skill Chains and Workflows](Skill-Chains-and-Workflows) — How skills connect end-to-end
@@ -135,9 +136,20 @@ The CSL Search skill additionally supports Perplexity and OpenAI (any agent that
 
 ---
 
+## Free and Enterprise
+
+ExChek comes in two editions, selected by the `edition` setting (`ask` / `free` / `enterprise`); the [Setup](Setup) wizard includes an edition-choice step that records it in `.exchek/config.json`.
+
+- **Free** — the whole compliance core: all 20 skills, both MCP servers, eCFR data, CSL screening, the audit log, and the local audit-ready Word report. Fully free, no API key, and **no mid-flow Enterprise asks**.
+- **Enterprise** — a paid layer on top: the **Official Classification Memorandum** (a branded, audit-ready PDF, $1 per report) plus sync to the **app.exchek.us** compliance dashboard. The analysis is identical to the free flow — you pay for the finished deliverable, never for the thinking.
+
+→ See [Enterprise](Enterprise) for the PDF, prepaid credits, and the dashboard.
+
+---
+
 ## License and Ethos
 
-ExChek Skills are **free to use**. Optional donations support the project. An optional donation prompt appears at the end of each skill run.
+ExChek Skills are **free to use** — the entire compliance core, no API key, no account, no mid-flow upsell.
 
 The free tier permits business use — including running the skills for your clients (service-provider use) — with attribution ("Powered by ExChek"). No white-labeling and no competing product.
 

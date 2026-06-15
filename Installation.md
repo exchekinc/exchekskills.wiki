@@ -20,7 +20,7 @@ All 20 skills are available immediately. Start with the orchestrator or invoke a
 - "Search the CSL for [name]"
 - "License determination for ECCN 5A992 to Germany"
 
-On first run, the [Setup](Setup) wizard confirms your company profile, report defaults, and regulatory data source; the [Onboarding](Onboarding) skill walks you through a hands-on first hour.
+On first run, the [Setup](Setup) wizard confirms your company profile, report defaults, regulatory data source, and edition (free or Enterprise); the [Onboarding](Onboarding) skill walks you through a hands-on first hour.
 
 To update:
 
@@ -93,6 +93,17 @@ Restart your agent or run `claude skills list`.
 cd /path/to/exchekskills && git pull
 cp -r skills/* ~/.claude/skills/
 ```
+
+---
+
+## Free and Enterprise editions
+
+The plugin installs the same way for everyone; the `edition` setting (`ask` / `free` / `enterprise`) picks which experience you get, and the [Setup](Setup) wizard sets it on first run (recorded in `.exchek/config.json`).
+
+- **Free** — the entire compliance core: all 20 skills, both MCP servers, CSL screening, the audit log, and the local audit-ready Word report. No API key, no account, and no mid-flow Enterprise asks.
+- **Enterprise** — adds the $1 **Official Classification Memorandum** PDF and dashboard sync to **https://app.exchek.us** (both on by default in this edition). The free local Word report is always available; the Enterprise PDF is purely an option on top.
+
+→ See [Enterprise](Enterprise) for the PDF, prepaid credits, and the dashboard.
 
 ---
 

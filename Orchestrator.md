@@ -2,7 +2,7 @@
 
 **Skill name:** `exchek-orchestrator` | **Folder:** `exchek-orchestrator` | **Command:** `/exchek`
 
-Your compliance co-pilot and the hub of the ExChek Engine. The orchestrator routes commands to the right skill, tracks every transaction from classification through documentation, watches for incomplete workflows, alerts on re-screening deadlines, remembers past determinations, and surfaces the single most important action you should take next. It is not a passive dashboard — it watches your back. Invoke with `/exchek`. Free; optional donation.
+Your compliance co-pilot and the hub of the ExChek Engine. The orchestrator routes commands to the right skill, tracks every transaction from classification through documentation, watches for incomplete workflows, alerts on re-screening deadlines, remembers past determinations, and surfaces the single most important action you should take next. It is not a passive dashboard — it watches your back. Invoke with `/exchek`. Free.
 
 The Engine Model: the agent (Claude, Cursor, etc.) is the **wheel**, your ExChek Engine is the **hub**, and the **spokes** are compliance tasks flowing in and audit-ready documents flowing out. Every compliance action routes through the hub, and every result is captured for your records.
 
@@ -23,9 +23,11 @@ The Engine Model: the agent (Claude, Cursor, etc.) is the **wheel**, your ExChek
 
 **Compliance Posture dashboard.** With no arguments, the orchestrator reads your engine state and shows a single pane of glass: complete vs. incomplete transactions, items classified, parties screened, license determinations, documents generated, connector status, and an **Audit Readiness Score** (weighted from completion rate, re-screening cadence, and documentation coverage). It then lists the top three smart suggested actions, ranked from state.
 
+**Regulatory Radar brief.** When assembling the dashboard, the orchestrator can add a single radar line via `get_rule_changes` (free, no auth) — e.g. "Radar: 2 BIS rules published this week touching 15 CFR 740/774 — say 'show rule changes' for the list." If a recent rule's ECCNs match one of your tracked transactions, that becomes a suggested action ("Re-verify tx_004 — 5A002 was touched by a rule published 2026-06-09"). The call never blocks the dashboard; if it fails, the line is skipped. Enterprise accounts get the full feed cross-referenced against their products, notes, and monitored parties on the [Enterprise](Enterprise) dashboard.
+
 **Command routing.** `/exchek [command]` parses the command and routes to the matching sub-skill, passing along any arguments and the resolved transaction ID. Unrecognized commands get a closest-match suggestion and the full command list.
 
-**Transaction tracking — the safety net.** Every workflow is a transaction that begins when you classify an item or screen a party, and is not complete until the item is classified, parties screened, a license determination made, and export documentation generated (or explicitly waived). Events are appended to `.exchek/state/transactions.jsonl`.
+**Transaction tracking — the safety net.** Every workflow is a transaction that begins when you classify an item or screen a party, and is not complete until the item is classified, parties screened, a license determination made, and export documentation generated (or explicitly waived). Events are appended to `.exchek/state/transactions.jsonl`. On Enterprise, sub-skills can also mirror that pipeline to the **Transactions** view on the [Enterprise](Enterprise) dashboard at app.exchek.us — opt-in and metadata-only (stage, status, ECCN references; never item specs, party details, or analysis), via `record_compliance_event`, with `list_compliance_transactions` reading it back. The orchestrator passes each sub-skill the `tx_XXX` id so the hosted pipeline lines up with the local log; it never records those events itself. The dashboard's needs-attention queue then flags stale screens (90 days), stale classifications (30 days), and missing stages — each with a ready-made prompt to hand back to your agent.
 
 **Transaction watchdog.** Every time the dashboard displays, the orchestrator groups events by transaction and flags those missing screening, a license determination, or export documentation — sorted oldest first.
 

@@ -8,7 +8,7 @@ Common questions about ExChek Skills.
 
 **Q: Are ExChek Skills free?**
 
-Yes. All 20 skills are free to use with no API key required (except CSL Search, which uses a free Trade.gov key). At the end of each skill run, there's an optional donation prompt — you can skip it with "Just trying."
+Yes. All 20 skills are free to use with no API key required (except CSL Search, which uses a free Trade.gov key). The entire compliance core — including the local audit-ready Word report — is free, with no mid-flow upsell. The only paid item is the optional Enterprise **Official Classification Memorandum** PDF at $1 per report. See [Enterprise](Enterprise).
 
 ---
 
@@ -185,17 +185,23 @@ ITAR-controlled technical data (22 CFR Part 121), export-controlled technical da
 
 ---
 
-## Donations
+## Free and Enterprise
 
-**Q: Why does the skill ask about a donation?**
+**Q: Is it still free?**
 
-ExChek is free and optional donations keep it that way. At the end of each skill run, you'll see three options: donate now, donate later, or just trying. You can always skip it.
+Yes — the whole compliance core is free, and there are **no donations** (the old donation prompt is gone). All 20 skills, both MCP servers, CSL screening, the audit log, and the local audit-ready Word report cost nothing and need no account. The only paid item is the optional Enterprise **Official Classification Memorandum** PDF, at $1 per report — drafts are free and watermarked, and you're only charged for an approved final.
 
 ---
 
-**Q: How do I donate?**
+**Q: What's the Enterprise edition / dashboard?**
 
-Say "I'll donate now" at the end of a skill run. The skill checks your payment method (wallet/USDC) and helps you send. Or visit https://docs.exchek.us for donation address details.
+Enterprise is a paid layer on top of the free core, selected by the `edition` setting (`ask` / `free` / `enterprise`; the [Setup](Setup) wizard sets it). It adds two things: the **Official Classification Memorandum** PDF (a branded, audit-ready, 21-page memo — the same analysis as the free flow), and opt-in sync to the compliance dashboard at **https://app.exchek.us**. The dashboard tracks your Transactions pipeline, runs a Screening Center for continuous monitoring, keeps a Products registry, Regulatory Radar, an eCFR Workbench with team notes, a Document vault, and an Audit-Readiness Score (0–100). In the **free** edition there are no mid-flow Enterprise asks. See [Enterprise](Enterprise).
+
+---
+
+**Q: How much is the PDF, and what does it cost to use?**
+
+$1.00 per rendered report — a flat rate, paid from prepaid Stripe credits bought at https://app.exchek.us (no subscription). Draft previews are **free and unlimited** (watermarked); only the approved final render charges a credit. In `exchek-classify` the PDF is **Option 2**; the free local Word report is **Option 1** and the default. See [Enterprise](Enterprise).
 
 ---
 

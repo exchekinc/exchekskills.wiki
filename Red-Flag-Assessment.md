@@ -2,7 +2,7 @@
 
 **Skill name:** `exchek-red-flag-assessment` | **Folder:** `exchek-skill-red-flag-assessment`
 
-Runs the **BIS "Know Your Customer" red-flag checklist** (Supplement No. 3 to 15 CFR Part 732) for a given party or transaction. Produces an auditable **red-flag assessment note** with a No / Yes / Conditional result and escalation recommendation. Complements screening and risk triage with a dedicated end-use/end-user review. Does not classify or screen. Free; optional donation.
+Runs the **BIS "Know Your Customer" red-flag checklist** (Supplement No. 3 to 15 CFR Part 732) for a given party or transaction. Produces an auditable **red-flag assessment note** with a No / Yes / Conditional result and escalation recommendation. Complements screening and risk triage with a dedicated end-use/end-user review. Does not classify or screen. Free.
 
 ---
 
@@ -33,7 +33,7 @@ When the user has not provided enough detail, the skill prompts step-by-step for
 
 ## BIS red-flag checklist (Supplement No. 3 to Part 732)
 
-BIS has expanded Supplement No. 3 substantially. As of the **2025-11-12 amendment it contains 29 enumerated red flags** (up from the older short list), driven by the advanced-computing / semiconductor / Entity List rulemakings of 2022–2025. The skill **pulls the live text at runtime** and reconciles it against a curated, plain-English version of all 29 flags. The flags are grouped:
+BIS has expanded Supplement No. 3 substantially, driven by the advanced-computing / semiconductor / Entity List rulemakings of 2022–2025 (the list ran to **roughly 29 enumerated red flags as of late 2025**, up from the older short list). Because the Supplement is amended often, the skill does **not** rely on a frozen count or date: it **pulls the live text at runtime** and reconciles it against a curated, plain-English, grouped version of the flags. The flags are grouped:
 
 **Group A — General diversion indicators (Supp. 3 §§ 1–12).** Applies to **every** transaction. Examples:
 - Reluctant to offer end-use information; evasive about domestic use vs. export vs. reexport (§§ 1, 12)
@@ -127,7 +127,7 @@ Sections:
 
 ## Notes
 
-- **Live list, not a static 12.** Supplement No. 3 is amended frequently and now runs to **29 enumerated flags** (A/B/C groups). The skill pulls the current text at runtime rather than relying on a fixed list.
+- **Live list, not a static 12.** Supplement No. 3 is amended frequently (it ran to roughly 29 enumerated flags, in the A/B/C groups, as of late 2025). The skill pulls the current text at runtime and reconciles it against the curated grouping rather than relying on a frozen count or date.
 - **Complement to screening.** CSL Search tells you if a party is on a federal list. Red Flag Assessment tells you if the transaction behavior raises concerns even if they're not listed.
 - **Escalation is not automatic.** The skill recommends whether to escalate; the final decision rests with the Export Compliance Officer or legal counsel.
 - **Retention.** Assessment records should be retained per your program and 15 CFR § 762.6 as applicable.

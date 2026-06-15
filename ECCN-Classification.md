@@ -2,7 +2,7 @@
 
 **Skill name:** `exchek-classify` | **Folder:** `exchek-skill-classify`
 
-Classify items for U.S. export control under 15 CFR Part 774 (Commerce Control List) and 22 CFR Part 121 (U.S. Munitions List). Applies the Order of Review (Supplement No. 4 to Part 774) and produces a DDTC/DOJ/BIS audit-ready classification memorandum. Classification is done **in-skill** from the CCL (774) and USML (121) data — no `/api/classify` endpoint. Human-in-the-loop confirmation on jurisdiction and ECCN before the report is produced. **No paid API required.** Free; optional donation.
+Classify items for U.S. export control under 15 CFR Part 774 (Commerce Control List) and 22 CFR Part 121 (U.S. Munitions List). Applies the Order of Review (Supplement No. 4 to Part 774) and produces a DDTC/DOJ/BIS audit-ready classification memorandum. Classification is done **in-skill** from the CCL (774) and USML (121) data — no `/api/classify` endpoint. Human-in-the-loop confirmation on jurisdiction and ECCN before the report is produced. The full analysis and the local Word report are **free**; an official branded PDF memorandum is available as a paid option ([Enterprise](Enterprise)).
 
 ---
 
@@ -42,14 +42,20 @@ You can also pull inputs from a CRM (HubSpot, Salesforce) or paste a spec sheet/
 **Step 0 — CUI/Classified check**
 The skill asks upfront whether the work involves Controlled Unclassified Information (CUI) or classified material. If yes, it stops and routes to on-prem guidance. See [CUI and Classified Information](CUI-and-Classified-Information).
 
-**Step 1 — Report folder and format**
-In environments with file access (Claude Code, Claude Desktop, Cursor, CoWork), the skill asks where to save reports and whether you want Word (.docx) or Apple Pages.
+**Step 1 — Deliverable, report folder, and format**
+In the same opening question set, the skill asks which deliverable you want:
+- **Option 1 — Free Word report (default)** — the audit-ready .docx built locally from the bundled template; everything stays on your machine.
+- **Option 2 — Official ExChek PDF, $1 per report ([Enterprise](Enterprise))** — the branded 21-page classification memorandum rendered by the ExChek API. Requires an ExChek Enterprise account; you can buy prepaid report credits ($1 each, one-time) at app.exchek.us and connect mid-flow. The choice is only executed at report time (Step 6), so classification proceeds either way. Not offered if the Step 0 gate flagged CUI/classified — that is a cloud render.
+
+In environments with file access (Claude Code, Claude Desktop, Cursor, CoWork), the skill also asks where to save reports and whether you want Word (.docx) or Apple Pages. (Dashboard sync, when applicable, is offered here too — see [Dashboard sync](#dashboard-sync-enterprise-opt-in) below.)
 
 **Step 2 — Collect item info**
-Gathers the inputs above via questionnaire, CRM pull, or file read (spec sheet).
+**Prior-determination check (Enterprise, when credentials exist):** before collecting full specs, the skill calls `get_prior_classification` with a generic label for the item. If a match comes back and is not stale, it shows it ("You classified *thermal imaging module* as **6A003** on 2026-05-02") and offers to reuse it — classified once, reused — skipping straight to the report (still running the Step 5 human confirmation). If the entry is stale (>30 days) it recommends re-verifying, optionally pulling `get_rule_changes` filtered by that ECCN to show whether anything actually changed. No credentials → the check is skipped silently. Then gathers the inputs above via questionnaire, CRM pull, or file read (spec sheet).
 
 **Step 3 — Get regulatory data**
 Runs the **data-source gate** (`regulatory_source`), then pulls live Part 774 (CCL) and Part 121 (USML) structure via the chosen source — the hosted **ExChek API MCP** (`get_ecfr_part`) or the **local MCP** (`ecfr_get_part`, ecfr.gov primary). Only CFR part numbers and search terms ever transit the hosted API. The local server falls back to the `api.exchek.us` mirror automatically if ecfr.gov is unreachable. See [API Reference](API-Reference).
+
+**Team notes (Enterprise, when credentials exist):** the skill also calls `get_regulatory_notes` filtered by the candidate ECCNs or parts — notes your own compliance team pinned to citations (e.g. "treat our laser modules under 6A005 Note 3, confirmed with counsel"). Applicable notes are cited in the analysis as organizational guidance (context from your team, not law). No credentials → skipped silently.
 
 **Step 4 — Classify**
 Applies the Order of Review (Supplement No. 4 to Part 774) using the system prompt and regulatory data, and resolves "specially designed" per the **15 CFR § 772.1 catch-and-release** (paragraph (a) catch → (b)(1)–(6) release). 600 series and 9x515 take precedence; 1A995 is preferred over 1A004 for civilian-use signals. Presents jurisdiction and rationale → asks for confirmation → presents ECCN → asks for approval. Refines until the user explicitly approves.
@@ -58,13 +64,13 @@ Applies the Order of Review (Supplement No. 4 to Part 774) using the system prom
 Before generating the report, presents a summary of inputs and the preliminary determination(s) and asks the user to confirm (yes / revise / cancel). This confirmation timestamp is recorded in the report's AI disclosure section. It is **in addition to** the separate jurisdiction and ECCN approvals captured in Step 4.
 
 **Step 6 — Build the report**
-Fills the 12-section Classification Report template. Produces a .docx with a JSON sibling (or outputs the full report in chat on Claude web).
+Uses the deliverable chosen in Step 1. For **Option 1 (free)**, fills the 12-section Classification Report template and produces a .docx with a JSON sibling (or outputs the full report in chat on Claude web). For **Option 2 (Enterprise PDF)**, follows the **draft → review → finalize** flow below instead. When dashboard sync is on, records the approved milestones and — with the same consent — saves the determination to the **Products registry** (`record_product_classification`: generic label + ECCN, upserted by label, so future sessions find it via `get_prior_classification` instead of re-deriving it).
 
 **Step 7 — Push to CRM (optional)**
 Can write the ECCN, jurisdiction, and determination date back to a HubSpot or Salesforce record.
 
-**Step 8 — Suggest donation**
-ExChek is free. Offers: donate now / donate later / just trying.
+**Step 8 — Wrap up**
+Offers the logical next ExChek step (screening, license determination). The free flow is complete on its own.
 
 ---
 
@@ -90,6 +96,25 @@ The report has 12 sections, plus a draft-CCATS appendix:
 All report tables render with **visible borders** (v3.5.0). Every .docx is accompanied by a machine-readable **JSON sibling** for downstream CRM/SIEM/GRC ingestion.
 
 **File name:** `ExChek-Report-YYYY-MM-DD-ShortItemName.docx`
+
+---
+
+## Official Classification PDF (Option 2 — Enterprise, $1 per report)
+
+The free local Word report (Option 1) is always the default. As an alternative at report time, **ExChek Enterprise** renders the **official branded classification memorandum**: a 21-page PDF with native page numbering, document-control block, executive summary, full Order-of-Review analysis, screening tables, and signature page — the same document an enterprise compliance program (or a regulator) expects to see. It is the same analysis the free flow produces, rendered as a finished document. See [Enterprise](Enterprise).
+
+- **Credentials first.** Resolution order: the `https://api.exchek.us/mcp/pro` OAuth connector (preferred on claude.ai/Claude Desktop), the plugin `enterprise_api_key` setting, `EXCHEK_API_KEY`, or a pasted key (never on claude.ai/Desktop — use the connector). No account → sign in and buy credits at app.exchek.us ($1 per report). Nothing is fetched or built without valid credentials.
+- **Draft → review → finalize.** Watermarked draft previews are **free and unlimited** (consume no credit, never stored); only the final clean render charges **1 credit ($1)**. The skill renders a draft, reviews it with you, applies corrections, and re-renders drafts freely — it never finalizes a memo you have not reviewed as a draft.
+- **Link-only delivery.** On claude.ai/Claude Desktop you click the one-hour download link; on Claude Code/Cursor the skill fetches the link and saves the file. The PDF is never attached to the MCP response. Rendering is stateless — variables in, PDF out, nothing stored.
+- **CUI gate.** Option 2 sends memo variables to api.exchek.us for rendering, so it must never be used for CUI, classified, or § 126.18-restricted matter — Option 1 is the air-gapped path for those memos.
+
+---
+
+## Dashboard sync (Enterprise, opt-in)
+
+When an authenticated ExChek API connection exists, the skill can mirror this transaction's pipeline stage to your **Transactions** page at app.exchek.us via `record_compliance_event`. Sync is **metadata-only** — stage/status and a generic item label + ECCN, never item specifications, party details, file contents, or analysis text — and runs only under three gates: the **Step 0 CUI gate** (flagged → prohibited, never asked), an **authenticated connection** (none → skipped silently, no upsell), and your **consent** (the `transaction_sync` setting; default asks once, folded into the opening questions). With consent, the skill records `jurisdiction` and `classify` milestones as you approve them, plus any `screen` event, so the dashboard's needs-attention queue can flag stale screens and classifications.
+
+The same consent feeds the **Products registry** (confirmed determinations saved as generic label + ECCN, reused via `get_prior_classification` — see Step 2) and the **Regulatory Radar**: `get_rule_changes` (free, no auth) returns recent BIS/DDTC/OFAC rulemaking, optionally filtered by ECCN, so a prior determination can be re-verified rule-aware before you re-rely on it. Recording is fire-and-forget — a sync failure changes nothing about the analysis or your local audit log.
 
 ---
 

@@ -2,7 +2,7 @@
 
 **Skill name:** `exchek-risk-triage` | **Folder:** `exchek-skill-risk-triage`
 
-Scores **export/transaction risk** (Low / Medium / High) using classification, CSL/denied-party screening results, destination, and end-use/end-user. Recommends a **disposition**: auto-approve | hold for export compliance | escalate to legal. Generates a templated escalation note for hold/escalate cases. **Consumes results from other ExChek skills** — does not classify or screen itself. Free; optional donation.
+Scores **export/transaction risk** (Low / Medium / High) using classification, CSL/denied-party screening results, destination, and end-use/end-user. Recommends a **disposition**: auto-approve | hold for export compliance | escalate to legal. Generates a templated escalation note for hold/escalate cases. **Consumes results from other ExChek skills** — does not classify or screen itself.
 
 ---
 

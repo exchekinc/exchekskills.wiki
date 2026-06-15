@@ -2,7 +2,7 @@
 
 **Skill name:** `exchek-encryption` | **Folder:** `exchek-skill-encryption`
 
-Assists with **5A992/5D992** (and related 5A002, 5D002, 5E002) encryption classification under CCL Category 5 Part 2. Covers mass market eligibility (Note 3), **License Exception ENC** (§ 740.17), TSR, and TSU. Determines when BIS/NSA notification or the annual self-classification report is required and what to prepare. **Prep only — no actual filing.** Free; optional donation.
+Assists with **5A992/5D992** (and related 5A002, 5D002, 5E002) encryption classification under CCL Category 5 Part 2. Covers mass market eligibility (Note 3), **License Exception ENC** (§ 740.17), TSR, and TSU. Determines when BIS/NSA notification or the annual self-classification report is required and what to prepare. **Prep only — no actual filing.**
 
 ---
 

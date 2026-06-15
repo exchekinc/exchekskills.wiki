@@ -2,9 +2,11 @@
 
 **Skill name:** `exchek-analytics` | **Folder:** `exchek-analytics` | **Command:** `/exchek analytics`
 
-The ExChek Compliance Intelligence dashboard. It answers the three questions every compliance professional loses sleep over: **Am I audit-ready? What am I missing? Is my posture improving?** Analytics computes a headline **Audit Readiness Score (0–100)**, charts compliance posture over time, shows transaction pipeline completeness and gaps, surfaces risk concentration by destination and ECCN category, generates auditor-ready export packages, and reports skill-usage stats — all from **local logs only**. No compliance content ever leaves your machine. Free; optional donation.
+The ExChek Compliance Intelligence dashboard. It answers the three questions every compliance professional loses sleep over: **Am I audit-ready? What am I missing? Is my posture improving?** Analytics computes a headline **Audit-Readiness Score (0–100)**, charts compliance posture over time, shows transaction pipeline completeness and gaps, surfaces risk concentration by destination and ECCN category, generates auditor-ready export packages, and reports skill-usage stats — all from **local logs only**. No compliance content ever leaves your machine. Free.
 
-It reads two local files: `~/.exchek/analytics/events.jsonl` (skill-run telemetry) and `.exchek/state/transactions.jsonl` (the transaction lifecycle log written by the [Orchestrator](Orchestrator)).
+This is the **local, single-machine** counterpart to the hosted [Enterprise](Enterprise) dashboard at app.exchek.us: the Audit-Readiness Score here is computed entirely on your machine from your own logs and never transmitted, whereas the Enterprise dashboard is the team-wide, hosted view (Transactions, Screening Center, its own Audit-Readiness Score, and more). Use this one to know where *you* stand; use Enterprise when a team needs a shared, continuously-monitored picture.
+
+It reads two local files: `~/.exchek/analytics/events.jsonl` (local skill-run logs) and `.exchek/state/transactions.jsonl` (the transaction lifecycle log written by the [Orchestrator](Orchestrator)).
 
 ---
 
@@ -92,7 +94,7 @@ Transaction Pipeline — Last 30 Days
 
 ## What is never tracked
 
-Analytics is computed entirely from event metadata and transaction lifecycle status — **never** from the substance of compliance decisions. The following are never logged, stored, or transmitted, locally or to the cloud:
+Analytics is computed entirely from event metadata and transaction lifecycle status — **never** from the substance of compliance decisions. The plugin is **zero-telemetry**: these local logs stay on your machine and nothing is sent anywhere. The following are never logged or stored, even locally:
 
 - Source code, file contents, file paths
 - User prompts or agent responses
@@ -100,7 +102,7 @@ Analytics is computed entirely from event metadata and transaction lifecycle sta
 - ECCN results, classification outcomes, or screening hits
 - API keys, tokens, report contents
 
-Only skill names, timestamps, durations, success/failure, OS, agent type, and engine version are recorded. Anonymized industry benchmarks are shown only if you opt in to cloud telemetry in `.exchek/telemetry.json`.
+Only skill names, timestamps, durations, success/failure, OS, agent type, and engine version are recorded — locally, for your own dashboard. Team-wide, continuously-monitored benchmarks live on the hosted [Enterprise](Enterprise) dashboard, which you adopt explicitly rather than opt into here.
 
 ---
 

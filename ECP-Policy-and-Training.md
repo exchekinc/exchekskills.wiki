@@ -2,7 +2,7 @@
 
 **Skill name:** `exchek-ecp` | **Folder:** `exchek-skill-ecp`
 
-Generates **tailored Export Compliance Program (ECP) documents**, **SOPs**, and **training outlines** from company footprint, product mix, and risk profile. Aligns with **BIS nine ECP elements** and **DDTC** expectations where ITAR applies. Maps screening, classification, and licensing into CRM/ERP/agents. Does not classify, screen, or determine licenses. Free; optional donation.
+Generates **tailored Export Compliance Program (ECP) documents**, **SOPs**, and **training outlines** from company footprint, product mix, and risk profile. Aligns with **BIS nine ECP elements** and **DDTC** expectations where ITAR applies. Maps screening, classification, and licensing into CRM/ERP/agents. Does not classify, screen, or determine licenses.
 
 ---
 

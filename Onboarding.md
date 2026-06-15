@@ -2,7 +2,7 @@
 
 **Skill name:** `exchek-onboarding` | **Folder:** `exchek-onboarding` | **Command:** `/exchek onboarding`
 
-Hands-on onboarding for the ExChek Engine. This is not a tour — it is your first hour of real compliance work. In about 60 minutes you classify your first item, screen your first party, make your first license determination, and generate your first branded export document. Every module produces something real: by the end you have actual compliance artifacts in your reports folder and a compliance posture score above 0%. Free; optional donation.
+Hands-on onboarding for the ExChek Engine. This is not a tour — it is your first hour of real compliance work. In about 60 minutes you classify your first item, screen your first party, make your first license determination, and generate your first branded export document. Every module produces something real: by the end you have actual compliance artifacts in your reports folder and a compliance posture score above 0%. Free.
 
 Progress is tracked across sessions in `.exchek/state/onboarding-progress.json`, and each module is context-aware based on your industry and product type.
 
@@ -19,7 +19,7 @@ Progress is tracked across sessions in `.exchek/state/onboarding-progress.json`,
 
 ## How it works
 
-The onboarding loads your context (`config.json`, `setup-complete.json`, and any prior `onboarding-progress.json`), then either resumes from where you left off or presents "The First Hour" promise. If setup is not yet complete, it routes you to [Setup](Setup) first. Work proceeds in four modules, each producing artifacts that the next module reuses — your real item, real party, real destination, no hypotheticals.
+The onboarding loads your context (`config.json`, `setup-complete.json`, and any prior `onboarding-progress.json`), then either resumes from where you left off or presents "The First Hour" promise. If setup is not yet complete, it routes you to [Setup](Setup) first. Work proceeds in four modules, each producing artifacts that the next module reuses — your real item, real party, real destination, no hypotheticals. The tour **adapts to your edition** (set in [Setup](Setup)): the same hands-on compliance work either way, with the Enterprise-only surfaces — the official PDF and the app.exchek.us dashboard — shown as previews on the free plugin and as live features on Enterprise. See [Enterprise](Enterprise).
 
 **Module 1 — Classify & Screen.** Build your first records:
 - **Classify** an item against the CCL ([ECCN Classification](ECCN-Classification)) — reusing the `demo_item`/`demo_eccn` from setup if present. Saved as `artifacts.classification`.
@@ -39,7 +39,7 @@ Module 2 ends at **50%** posture, with the full Classify → Screen → License 
 
 **Module 3 — Risk & Compliance Programs.** Program-level tools, demonstrated against the transaction you just built: risk triage ([Risk Triage](Risk-Triage)), the Export Compliance Program generator ([ECP Policy and Training](ECP-Policy-and-Training)), the CARFAX-style report card ([Compliance Report Card](Compliance-Report-Card)), and the retrospective audit ([Audit / Lookback](Audit-Lookback)). Ends at **75%**.
 
-**Module 4 — Engine Features.** A quick tour of analytics ([Analytics](Analytics)), plus paid-tier previews of the CRM/ERP connector and the engine updater. Ends at **100%**.
+**Module 4 — Engine Features.** A quick tour of analytics ([Analytics](Analytics)), plus previews of the CRM/ERP connector and the engine updater. The engine skills you actually have here are the four in the public plugin (Orchestrator, [Setup](Setup), Onboarding, [Analytics](Analytics)); the connector and updater are **Enterprise add-ons, not bundled** with the public plugin, so they appear as previews on the free edition. Ends at **100%**.
 
 ---
 

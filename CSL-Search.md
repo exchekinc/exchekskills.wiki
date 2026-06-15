@@ -76,7 +76,7 @@ In file-access environments, asks where to save the screening record and preferr
 Confirms you have a Trade.gov API key. If not, directs you to developer.trade.gov.
 
 **Step 3 — Collect search inputs**
-Gathers the name (required) and any optional parameters above.
+**Known-party check (Enterprise, when credentials exist):** if an authenticated ExChek API connection exists and the Step 0 gate did not flag CUI/classified, the skill calls `get_party_status` with the party name **first** — so a party already under monitoring isn't re-registered. If the party is already in your Screening Center it reports the status, last-screened time, and cadence ("Acme Trading GmbH is already monitored — last screened 2026-06-10, clear, weekly cadence") and asks whether you still want a fresh screen. No credentials → skipped silently. Then gathers the name (required) and any optional parameters above.
 
 **Step 4 — Build the request**
 Builds the query (name plus any optional parameters) for the `csl_search` MCP tool, which targets `https://data.trade.gov/consolidated_screening_list/v1/search` with your key.
@@ -90,7 +90,10 @@ Presents results in chat: which list(s) each hit comes from, key fields (name, a
 **Step 7 — Build the screening record**
 Fills the 8-section denied party screening template and produces a .docx.
 
-**Step 8 — Compliance reminder**
+**Step 8 — Offer continuous monitoring (Enterprise, explicit consent)**
+With an authenticated ExChek API connection and no CUI/classified flag, the skill offers once to keep monitoring the party (see [Continuous monitoring](#continuous-monitoring-enterprise) below). No credentials → skipped silently.
+
+**Step 9 — Compliance reminder**
 Reminds that CSL results are assistive and must be verified against official agency sources before compliance decisions.
 
 ---
@@ -108,6 +111,19 @@ The report has 8 sections:
 8. Rescreening history log
 
 **File name:** `ExChek-CSL-Report-YYYY-MM-DD-ShortQueryName.docx`
+
+---
+
+## Continuous monitoring (Enterprise)
+
+The CSL screen itself is always **local-only** — it runs through the local `exchek` MCP server against the Trade.gov API, and no party names or search terms transit the hosted ExChek API. Continuous monitoring is the optional Enterprise layer on top of that screen. See [Enterprise](Enterprise).
+
+After a screen, with an authenticated ExChek API connection, no CUI/classified flag, and your explicit consent, `record_screening` registers the party in your **Screening Center** at app.exchek.us. From then on it is **re-screened continuously — weekly, or daily for high-risk parties — with an email alert the moment a new match appears**, and a per-party evidence log (this screen becomes its first entry). The offer is made once per session: *yes — standard weekly / yes — high-risk daily / no.*
+
+Two things to know:
+
+- **`get_party_status` runs first** (Step 3), so a party already under monitoring is recognized and not re-registered.
+- **Registering stores the party's name.** Unlike dashboard sync elsewhere in ExChek (which is metadata-only), `record_screening` deliberately stores the party's name in your ExChek account — that is what makes ongoing monitoring possible, and the skill says so before it asks. Your yes is the storage consent; it is never called unasked. With no credentials, monitoring is never mentioned.
 
 ---
 
